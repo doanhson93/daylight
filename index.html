@@ -97,10 +97,9 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
 .tabs a svg{width:22px;height:22px}
 .tabs a[aria-current=page]{background:var(--card);background:color-mix(in srgb,var(--acc) 20%,#0b2238);color:var(--acc)}
-#p-today,.tabs a[href="#today"]{--acc:#ffb98a}#p-week,.tabs a[href="#week"]{--acc:#c7b5ff}#p-progress,.tabs a[href="#progress"]{--acc:#78e2c0}#p-weather,.tabs a[href="#weather"]{--acc:#8fe3ff}
-.page .card{background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 18%,var(--card)) 0,var(--card) 170px)}
-.page h1,.page h2{color:var(--acc)}
-#p-week .cheer{background:linear-gradient(135deg,#3b3d85,#4d4699)}
+#p-today,.tabs a[href="#today"]{--acc:#ffb98a}#p-week,.tabs a[href="#week"]{--acc:#5fe0bf}#p-progress,.tabs a[href="#progress"]{--acc:#f2cf6b}#p-weather,.tabs a[href="#weather"]{--acc:#8fe3ff}
+.page .card,.page .cheer,.page .day,.page .wd7{background:color-mix(in srgb,var(--acc) 17%,#12304f);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.page .card .card,.page .card .day,.page .card .wd7,.page .cheer .help>div{background:color-mix(in srgb,var(--acc) 10%,#0f2b47)}
 .wform{display:grid;grid-template-columns:auto 96px auto;gap:8px 12px;align-items:center;justify-content:start;font-size:15px;margin-top:8px}.wform input[type=number]{width:96px}
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd7{background:var(--bg2);border-radius:12px;padding:8px 2px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
