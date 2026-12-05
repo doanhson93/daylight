@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 /* VOICE: calm, tender, a quiet friend for long dark winters; never preachy.
    IDEA: a winter almanac page: the low arc of the sun over a snowy ridge, your day written beneath it.
    PICTURE: a live sun-path dial over a mountain horizon showing light left today.
@@ -66,7 +67,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rose);background:tra
 .flip .fr small{font-size:13px;font-weight:700;color:#c25a1c}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 .place{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-color:transparent;font-weight:600}
-.sheet{position:fixed;inset:0;z-index:30;background:rgba(5,15,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px}.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(5,15,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px}.sheet[hidden]{display:none!important}
 .sheetIn{width:100%;max-width:440px;margin-bottom:env(safe-area-inset-bottom)}
 .breath{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
 #bCirc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d6fbff,#8fe3ff 45%,#3fa5c8);box-shadow:0 0 40px rgba(143,227,255,.45);transform:scale(.55);transition:transform 4s ease-in-out}
@@ -198,6 +199,11 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
         <p class="small mute" style="margin:0 0 4px">Breathe along with the light for one minute.</p>
         <div id="mBreath"><div class="breath"><div id="bCirc"></div><p id="bTxt" aria-live="polite">Ready when you are.</p></div><button type="button" class="pri" id="bStart">Start</button></div>
       </div>
+      <div class="help" id="peopleBox"><div style="grid-column:1/-1"><h3 style="margin:0;font-size:18px">A friendly ear, day or night</h3>
+        <p class="small mute" style="margin:4px 0 8px">The people you can always call or text: a friend, a sister, a neighbour. Saved only on this phone.</p>
+        <ul class="log" id="people"></ul>
+        <form id="pForm" class="row" style="margin-top:8px"><input id="pName" placeholder="Name" aria-label="Name" maxlength="40" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><input id="pTel" type="tel" placeholder="Phone" aria-label="Phone number" maxlength="25" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><button type="submit">Add</button></form>
+      </div></div>
       <div class="help" id="crisis" hidden><div style="grid-column:1/-1;background:rgba(4,16,30,.55);border:1px solid var(--line)">
         <p style="margin:0"><b>You don't have to go through this alone.</b> Talking to someone right now can really help, and these people are there for exactly this.</p>
         <div id="crisisNums" hidden>
@@ -493,7 +499,12 @@ $("flips").onclick=e=>{const tp=e.target.closest(".toPlan");if(tp){const t=tipsT
   b.classList.toggle("open",!!o[i]);b.nextElementSibling.hidden=!o[i];if(k===key(new Date())&&o.every(Boolean))$("liftDot").hidden=true;b.setAttribute("aria-pressed",!!o[i])};
 const lift=()=>go("week",true);
 $("liftBtn").onclick=lift;
-$("liftTop").onclick=lift;
+S.people=Array.isArray(S.people)?S.people:[];
+function drawPeople(){$("people").innerHTML=S.people.length?S.people.map((x,i)=>`<li style="grid-template-columns:minmax(0,1fr) auto auto;padding:10px 0"><b>${esc(x.name)}</b><a href="tel:${esc(x.tel.replace(/[^+\d]/g,""))}">${esc(x.tel)}</a><button type="button" data-p="${i}" style="min-height:36px;padding:4px 12px;font-size:14px">Remove</button></li>`).join(""):'<li style="display:block;border:0;padding:4px 0" class="small mute">No one added yet.</li>'}
+$("pForm").onsubmit=e=>{e.preventDefault();const n=$("pName").value.trim(),t=$("pTel").value.trim();if(!n||!/\d{3}/.test(t)){toast("Add a name and a phone number");return}
+  S.people.push({name:n,tel:t});store();$("pName").value=$("pTel").value="";drawPeople()};
+$("people").onclick=e=>{const i=e.target.dataset.p;if(i==null)return;const old=S.people.splice(+i,1)[0];store();drawPeople();toast("Removed",()=>{S.people.splice(+i,0,old);store();drawPeople()})};
+drawPeople();$("liftTop").onclick=lift;
 let bTimer=null;
 function breathe(){clearTimeout(bTimer);const c=$("bCirc"),t=$("bTxt"),steps=[["Breathe in…",4000,1],["Hold…",2000,1],["Breathe out slowly…",6000,.55]];let n=0,round=0;
   $("bStart").textContent="Stop";
@@ -504,8 +515,8 @@ $("bStart").onclick=()=>{if(bTimer){clearTimeout(bTimer);bTimer=null;$("bTxt").t
 $("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
 $("feel").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=+b.dataset.lv;
   $("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("lvOut").hidden=false;$("mini").hidden=lv!==1;$("crisis").hidden=lv===1;$("crisisNums").hidden=lv<3;$("listen").hidden=lv<2;
-  (lv===1?$("mini"):$("crisis")).scrollIntoView({behavior:"smooth",block:"nearest"})};
+  $("lvOut").hidden=false;$("mini").hidden=lv!==1;$("peopleBox").hidden=lv!==2;$("crisis").hidden=lv<3;$("crisisNums").hidden=lv<3;$("listen").hidden=lv<3;
+  (lv===3?$("crisis"):lv===2?$("peopleBox"):$("mini")).scrollIntoView({behavior:"smooth",block:"nearest"})};
 
 /* ---- chart ---- */
 function drawChart(){const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
