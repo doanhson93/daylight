@@ -70,6 +70,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rose);background:tra
 .place{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-color:transparent;font-weight:600}
 .sheet{position:fixed;inset:0;z-index:30;background:rgba(5,15,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px}.sheet[hidden]{display:none!important}
 .sheetIn{width:100%;max-width:440px;margin-bottom:env(safe-area-inset-bottom)}
+.lvIn{position:relative;max-height:86vh;overflow:auto;background:var(--bg2);padding-top:40px}.lvIn h3:first-of-type{margin-top:0!important}.lvX{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .breath{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
 #bCirc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d6fbff,#8fe3ff 45%,#3fa5c8);box-shadow:0 0 40px rgba(143,227,255,.45);transform:scale(.55);transition:transform 4s ease-in-out}
 #bTxt{margin:0;font-size:18px;min-height:27px}
@@ -194,7 +195,8 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <div id="talk" hidden>
       <p style="margin:16px 0 8px"><b>How does it feel right now?</b></p>
       <div class="chips feelCol" id="feel" role="group" aria-label="How does it feel right now?"><button type="button" class="chip" data-lv="1" aria-pressed="false"><span class="fe" aria-hidden="true">⛅</span>A bit low</button><button type="button" class="chip" data-lv="2" aria-pressed="false"><span class="fe" aria-hidden="true">🌧️</span>Pretty heavy</button><button type="button" class="chip" data-lv="3" aria-pressed="false"><span class="fe" aria-hidden="true">⛈️</span>I'm not okay</button></div>
-      <div id="lvOut" hidden>
+      <div class="sheet" id="lvOut" hidden><div class="sheetIn card lvIn" role="dialog" aria-modal="true" aria-label="Something for right now">
+      <button type="button" class="lvX" id="lvClose" aria-label="Close">✕</button>
       <div id="mini" hidden>
         <h3 style="margin:16px 0 4px;font-size:18px">A small moment for you</h3>
         <p class="small mute" style="margin:0 0 4px">Breathe along with the light for one minute.</p>
@@ -223,8 +225,8 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
           <p>Mental Helse: <a href="tel:116123">116 123</a>, day and night, chat at sidetmedord.no.</p>
           <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, day and night, chat too.</p></div>
       </div></div>
-      <p class="small mute">Daylight does not save your answer here. Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</p>
-      </div>
+      <p class="small mute">Daylight does not save your answer here.<span id="lvOrg"> Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</span></p>
+      </div></div>
     </div>
   </div>
 </div></section>
@@ -516,8 +518,11 @@ $("bStart").onclick=()=>{if(bTimer){clearTimeout(bTimer);bTimer=null;$("bTxt").t
 $("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
 $("feel").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=+b.dataset.lv;
   $("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("lvOut").hidden=false;$("mini").hidden=lv!==1;$("peopleBox").hidden=lv!==2;$("crisis").hidden=lv<3;$("crisisNums").hidden=lv<3;$("listen").hidden=lv<3;
-  (lv===3?$("crisis"):lv===2?$("peopleBox"):$("mini")).scrollIntoView({behavior:"smooth",block:"nearest"})};
+  $("lvOut").hidden=false;$("lvOut").scrollTop=0;$("mini").hidden=lv!==1;$("peopleBox").hidden=lv!==2;$("crisis").hidden=lv<3;$("crisisNums").hidden=lv<3;$("listen").hidden=lv<3;$("lvOrg").hidden=lv<3;
+  setTimeout(()=>$("lvClose").focus(),50)};
+function closeLv(){$("lvOut").hidden=true;if(bTimer)$("bStart").click();$("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed","false"))}
+$("lvClose").onclick=closeLv;$("lvOut").onclick=e=>{if(e.target===$("lvOut"))closeLv()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lvOut").hidden)closeLv()});
 
 /* ---- chart ---- */
 function drawChart(){const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
