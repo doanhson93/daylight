@@ -188,10 +188,9 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
       <p style="margin:16px 0 8px"><b>How does it feel right now?</b></p>
       <div class="chips" id="feel" role="group" aria-label="How does it feel right now?"><button type="button" class="chip" data-lv="1" aria-pressed="false">A bit low</button><button type="button" class="chip" data-lv="2" aria-pressed="false">Pretty heavy</button><button type="button" class="chip" data-lv="3" aria-pressed="false">I'm not okay</button></div>
       <div id="lvOut" hidden>
-      <p id="lowTxt" class="small mute" style="margin:14px 0 0">Reach out to someone you like: a short call, a message or a walk together can lift the whole evening.</p>
       <div id="listen" hidden>
       <h3 style="margin:18px 0 0;font-size:18px">A friendly ear, day or night</h3>
-      <p style="margin:4px 0 0">Some days are heavier. These free lines have a kind volunteer who just listens, about loneliness, a long winter or anything else. You can stay anonymous.</p>
+      <p style="margin:4px 0 0">Sometimes it just helps to talk. These free lines have a kind volunteer who just listens, about loneliness, a long winter or anything else. You can stay anonymous.</p>
       <div class="help">
         <div><b>Sweden</b>
           <p>Jourhavande medmänniska: <a href="tel:+4687021680">08-702 16 80</a>, evenings and nights.</p></div>
@@ -200,10 +199,12 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
           <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, day and night, chat too.</p></div>
       </div></div>
       <div class="help" id="crisis" hidden><div style="grid-column:1/-1;background:rgba(4,16,30,.55);border:1px solid var(--line)">
-        <p style="margin-top:0"><b>You don't have to go through this alone.</b> Talking to someone right now can really help, and these people are there for exactly this.</p>
+        <p style="margin:0"><b>You don't have to go through this alone.</b> Talking to someone right now can really help, and these people are there for exactly this.</p>
+        <div id="crisisNums" hidden>
         <p>Sweden: Mind Självmordslinjen <a href="tel:90101">901 01</a>, call or chat at mind.se.</p>
         <p>Norway: Mental Helse <a href="tel:116123">116 123</a>, open day and night.</p>
         <p class="small">If you might hurt yourself or you're in danger, call <a href="tel:112">112</a> in Sweden or <a href="tel:113">113</a> in Norway.</p>
+        </div>
       </div></div>
       <p class="small mute">Daylight does not save your answer here. Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</p>
       </div>
@@ -486,8 +487,8 @@ $("liftTop").onclick=lift;
 $("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
 $("feel").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=+b.dataset.lv;
   $("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("lvOut").hidden=false;$("crisis").hidden=lv<3;$("listen").hidden=lv<2;$("lowTxt").hidden=lv>1;
-  ($("lowTxt").hidden?$("listen"):$("lowTxt")).scrollIntoView({behavior:"smooth",block:"nearest"})};
+  $("lvOut").hidden=false;$("listen").hidden=lv===3;$("crisis").hidden=lv===1;$("crisisNums").hidden=lv<3;
+  (lv===3?$("crisis"):$("listen")).scrollIntoView({behavior:"smooth",block:"nearest"})};
 
 /* ---- chart ---- */
 function drawChart(){const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
