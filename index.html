@@ -93,9 +93,9 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
 .tabs a svg{width:22px;height:22px}
 .tabs a[aria-current=page]{background:var(--card);color:var(--rose)}
-.wk7{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.wd7{background:var(--bg2);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
-.wd7.now{border-color:var(--rose)}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:15px}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:60px;height:42px}.wd7 b{font-size:15px;white-space:nowrap}
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd7{background:var(--bg2);border-radius:12px;padding:8px 2px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
+.wd7.now{border-color:var(--rose)}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:14px;white-space:nowrap}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:100%;max-width:52px;height:auto}.wd7 b{font-size:12px;white-space:nowrap;font-weight:600;color:var(--mute)}
 .lt{width:100%;border-collapse:collapse}.lt td,.lt th{padding:10px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.lt th{font-weight:600;color:var(--mute);border-top:0;font-size:13px}.lt td:first-child,.lt th:first-child{text-align:left}
 .lvl{border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--bg2);border-left:6px solid var(--ice)}.lvl.y{border-color:#f2d27a}.lvl.o{border-color:#f39a5d}.lvl.r{border-color:#ff6b7a}
 .links a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.links a span{color:var(--ice)}
@@ -241,18 +241,9 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <div class="page" id="p-weather">
 <section class="band hero"><div class="wrap">
   <div class="top"><h1>Weather and light</h1><span class="mute small" id="wCity"></span></div>
-  <div class="grid">
-    <div class="card"><h2>Next 7 days</h2><p class="small mute" id="fcStat" style="margin-top:-6px"></p><div class="wk7" id="light7"></div><div id="fcWarn"></div>
-      <p class="small mute" id="lightNote"></p></div>
-    <div class="card"><h2>Official forecasts and warnings</h2>
-      <p class="small mute">Daylight's forecast comes from Open-Meteo, and only your town's position is sent to fetch it. Your journal never leaves this phone. For official warnings, check:</p>
-      <div class="links">
-        <a href="https://www.yr.no/en" target="_blank" rel="noopener">7-day forecast on Yr (MET Norway)<span>yr.no</span></a>
-        <a href="https://www.yr.no/en/weather-warnings" target="_blank" rel="noopener">Weather warnings, Norway<span>yr.no</span></a>
-        <a href="https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories" target="_blank" rel="noopener">Weather warnings, Sweden<span>smhi.se</span></a>
-        <a href="https://www.krisinformation.se/en/finding-help-and-services/weather-warnings2/" target="_blank" rel="noopener">What to do in severe weather, Sweden<span>krisinformation.se</span></a>
-      </div></div>
-  </div>
+  <div class="card"><h2>Next 7 days</h2><p class="small mute" id="fcStat" style="margin-top:-6px"></p><div class="wk7" id="light7"></div><div id="fcWarn"></div>
+    <p class="small mute" id="lightNote"></p>
+    <p class="small mute" style="margin-bottom:0">Official warnings: <a href="https://www.yr.no/en/weather-warnings" target="_blank" rel="noopener" style="color:var(--ice)">Norway (Yr)</a> · <a href="https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories" target="_blank" rel="noopener" style="color:var(--ice)">Sweden (SMHI)</a></p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap card">
   <h2>Is it safe to go out?</h2>
@@ -553,7 +544,7 @@ function drawWeather(){const p=place();$("wCity").textContent=S.city;let prev=nu
     const pk=Math.max(4,Math.min(26,t.noonAlt*0.9)),ic=t.none==="night"
       ?`<svg viewBox="0 0 60 40" aria-hidden="true"><circle cx="34" cy="16" r="8" fill="#f2f8ff"/><circle cx="38" cy="13" r="7.5" fill="var(--bg2)"/><circle cx="14" cy="10" r="1.2" fill="#fff"/><circle cx="22" cy="22" r="1" fill="#fff"/><circle cx="48" cy="26" r="1.2" fill="#fff"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`
       :`<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34Q30 ${34-pk*2} 54 34" fill="none" stroke="#ffb98a" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="30" cy="${34-pk}" r="11" fill="#ffb98a" opacity=".25"/><circle cx="30" cy="${34-pk}" r="6" fill="#ffd9a8"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`;
-    const f=FC&&FC.days[key(d)];rows+=`<div class="wd7${i?"":" now"}${f&&f.warn.length?" warn":""}"><span class="small">${esc(i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today")} <span class="mute">${d.getDate()}</span></span>${f?wxIcon(f.code)+`<span class="tmp">${Math.round(f.tmax)}° <span class="mute">${Math.round(f.tmin)}°</span></span><span class="small mute">${esc(wxName(f.code))}</span>`:ic}<b>${t.none==="night"?"Polar night":esc(dur(len))}</b><span class="small mute">${t.rise?hm(t.rise)+"–"+hm(t.set):"no sunrise"}</span>${ch?`<span class="small" style="color:${len-prev0>=0?"#8fe3ff":"#ffb98a"}">${esc(ch)}</span>`:""}</div>`;prev0=len}
+    const f=FC&&FC.days[key(d)];rows+=`<div class="wd7${i?"":" now"}${f&&f.warn.length?" warn":""}" title="${f?esc(wxName(f.code))+". ":""}${t.rise?"Sun "+hm(t.rise)+"–"+hm(t.set):"No sunrise"}"><span>${esc(i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today")}</span>${f?wxIcon(f.code)+`<span class="tmp">${Math.round(f.tmax)}° <span class="mute">${Math.round(f.tmin)}°</span></span>`:ic}<b title="Daylight">${t.none==="night"?"0h":Math.floor(len/60)+"h"+String(Math.round(len%60)).padStart(2,"0")}</b></div>`;prev0=len}
   $("light7").innerHTML=rows;
   const ws=FC?Object.entries(FC.days).filter(([k,f])=>f.warn.length&&k>=key(new Date())).slice(0,7):[];
   $("fcWarn").innerHTML=ws.map(([k,f])=>`<div class="lvl ${f.warn.some(w=>w[0]==="r")?"r":"o"}"><b>${esc(k===key(new Date())?"Today":parse(k).toLocaleDateString("en-GB",{weekday:"long"}))}:</b> ${f.warn.map(w=>esc(w[1])).join(" ")}</div>`).join("");
