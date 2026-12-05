@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daylight</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512' xmlns:c2pa='http://c2pa.org/manifest'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232f7fc1'/%3E%3Cstop offset='.62' stop-color='%237cc3ea'/%3E%3Cstop offset='1' stop-color='%23ffe0c8'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ffe3c4' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23ffd59e' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23ffc27d'/%3E%3C/linearGradient%3E%3CclipPath id='r'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23r%29'%3E%3Crect width='512' height='512' fill='url%28%23sky%29'/%3E%3Cpath d='M70 330 Q256 60 442 330' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='7' stroke-linecap='round' stroke-dasharray='2 22'/%3E%3Ccircle cx='256' cy='200' r='140' fill='url%28%23glow%29'/%3E%3Ccircle cx='256' cy='200' r='62' fill='url%28%23sun%29'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344 L512 512 L0 512Z' fill='%231f5f96'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Cpath d='M222 268 L256 236 L290 268 L272 262 L256 276 L240 262Z' fill='%23ffffff'/%3E%3Cpath d='M0 430 Q256 392 512 430 L512 512 L0 512Z' fill='%23ffffff' opacity='.12'/%3E%3C/g%3E%3Cmetadata%3E%3C/metadata%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512' xmlns:c2pa='http://c2pa.org/manifest'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232f7fc1'/%3E%3Cstop offset='.62' stop-color='%237cc3ea'/%3E%3Cstop offset='1' stop-color='%23ffe0c8'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ffe3c4' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23ffd59e' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23ffc27d'/%3E%3C/linearGradient%3E%3CclipPath id='r'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23r%29'%3E%3Crect width='512' height='512' fill='url%28%23sky%29'/%3E%3Cpath d='M70 330 Q256 60 442 330' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='7' stroke-linecap='round' stroke-dasharray='2 22'/%3E%3Ccircle cx='256' cy='200' r='140' fill='url%28%23glow%29'/%3E%3Ccircle cx='256' cy='200' r='62' fill='url%28%23sun%29'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344 L512 512 L0 512Z' fill='%231f5f96'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Cpath d='M222 268 L256 236 L290 268 L272 262 L256 276 L240 262Z' fill='%23ffffff'/%3E%3Cpath d='M0 430 Q256 392 512 430 L512 512 L0 512Z' fill='%23ffffff' opacity='.12'/%3E%3C/g%3E%3Cmetadata%3E%3C/metadata%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tender, a quiet friend for long dark winters; never preachy.
+   IDEA: a winter almanac page: the low arc of the sun over a snowy ridge, your day written beneath it.
+   PICTURE: a live sun-path dial over a mountain horizon showing light left today.
+   COLOUR and TYPE: polar dusk violet ground, snow ink, alpenglow rose accent, pale ice support. Young Serif titles, Figtree body.
+   LAYOUT: dial first, then today's entry and streak side by side, then the winter chart and the log.
+*/
+:root{color-scheme:dark;--bg:#0f2b47;--bg2:#163a5e;--card:#194470;--line:#2d6090;--ink:#f2f8ff;--mute:#aac8e4;--rose:#ffb98a;--ice:#8fe3ff;--snow:#ffffff;--low:#b9c7ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.pager{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:24px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:24px;margin-bottom:12px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mute{color:var(--mute)}.small{font-size:13px}
+select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+select,input[type=number],input[type=date],textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:80px;resize:vertical}
+button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--rose);color:#3a1f0a;border-color:var(--rose);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.hero{background:linear-gradient(#2a6aa3,#1d5285 70%,var(--bg));}
+.dial{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-family:"Young Serif",Georgia,serif;font-size:clamp(34px,7vw,56px);line-height:1.05;white-space:nowrap}
+.times{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.times b{display:block;font-size:20px;white-space:nowrap}
+.alert{background:var(--rose);color:#3a1f0a;border-radius:16px;padding:12px 16px;display:none;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.lbl{display:block;font-weight:600;margin:16px 0 8px}.lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ice);color:#14233a;border-color:var(--ice);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{display:flex;align-items:baseline;gap:10px}.score b{font-family:"Young Serif",serif;font-size:40px;line-height:1}
+input[type=range]{width:100%;height:44px;accent-color:var(--rose);background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.streak{display:flex;align-items:baseline;gap:10px}.streak b{font-family:"Young Serif",serif;font-size:56px;line-height:1;color:var(--rose)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
+.badge{text-align:center;font-size:13px;color:var(--mute);background:transparent;border:1px solid transparent;border-radius:14px;padding:8px 4px;cursor:pointer;min-height:44px}.badge svg{opacity:.4}.badge.on svg{opacity:1}.badge[aria-pressed=true]{border-color:var(--ice)}
+.bdet{margin-top:12px;background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:15px}
+.badge.on{color:var(--ink)}
+.badge svg{width:52px;height:52px;display:block;margin:0 auto 4px}
+.lift{background:var(--rose);color:#3a1f0a;border-color:var(--rose);font-weight:700}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 18px}
+.fw{display:flex;flex-direction:column;gap:8px}.toPlan{min-height:40px;font-size:14px;align-self:flex-start}
+.flip{width:100%;perspective:900px;min-height:200px;border:0;padding:0;background:none;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;min-height:200px;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .bk,.flip .fr{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.flip .bk{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(150deg,#4a9ad6,#1d5285);align-items:center;text-align:center;color:#fff;font-weight:600}
+.flip .bk svg{width:44px;height:44px}
+.flip .fr{transform:rotateY(180deg);background:#f2f8ff;color:#0f2b47;font-size:16px;line-height:1.4}
+.flip .fr small{font-size:13px;font-weight:700;color:#c25a1c}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+.place{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-color:transparent;font-weight:600}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(5,15,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px}.sheet[hidden]{display:none}
+.sheetIn{width:100%;max-width:440px;margin-bottom:env(safe-area-inset-bottom)}
+.cheer{background:linear-gradient(135deg,#2a5f92,#3a6fa0);border-radius:20px;padding:22px;display:none;margin-top:18px}
+.cheer ul{padding-left:20px;margin:10px 0}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.help>div{background:rgba(0,0,0,.18);border-radius:14px;padding:14px}
+.help p{margin:6px 0}.help a{color:var(--ice);white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.calnav{display:flex;align-items:center;justify-content:space-between;margin:14px auto 8px;max-width:340px}.calnav b{font-size:18px}.calnav button{width:44px;padding:0;font-size:22px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:340px;margin:0 auto}
+.cal .wd{font-size:12px;color:var(--mute);text-align:center;padding-bottom:2px}
+.cd{aspect-ratio:1;min-height:34px;border-radius:9px;border:2px solid transparent;background:var(--bg2);padding:0;position:relative;font-size:13px;display:flex;align-items:center;justify-content:center}
+.cd:disabled{opacity:.3;cursor:default}.cd.tod{border-color:var(--line)}.cd[aria-selected=true]{border-color:var(--ice)}
+.cd i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.log{list-style:none;padding:0;margin:0}
+.log li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.log .d{font-weight:600;white-space:nowrap}.log .s{font-family:"Young Serif",serif;font-size:22px;text-align:right;white-space:nowrap}
+.log .acts{display:flex;gap:6px;margin-top:6px}.log .acts button{min-height:36px;padding:4px 12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:9}
+.toast button{min-height:32px;background:transparent;color:var(--bg);border-color:var(--bg);padding:2px 12px}
+details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.more{border-top:1px solid var(--line);margin-top:18px}.more summary{font-weight:600}
+.tabs{flex:none;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0b2238;border-top:1px solid var(--line)}
+.tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
+.tabs a svg{width:22px;height:22px}
+.tabs a[aria-current=page]{background:var(--card);color:var(--rose)}
+.wk7{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.wd7{background:var(--bg2);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
+.wd7.now{border-color:var(--rose)}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:15px}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:60px;height:42px}.wd7 b{font-size:15px;white-space:nowrap}
+.lt{width:100%;border-collapse:collapse}.lt td,.lt th{padding:10px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.lt th{font-weight:600;color:var(--mute);border-top:0;font-size:13px}.lt td:first-child,.lt th:first-child{text-align:left}
+.lvl{border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--bg2);border-left:6px solid var(--ice)}.lvl.y{border-color:#f2d27a}.lvl.o{border-color:#f39a5d}.lvl.r{border-color:#ff6b7a}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.links a span{color:var(--ice)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.days{display:block}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dchip{min-height:66px;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:0;font-size:12px;background:var(--card);border:2px solid transparent;line-height:1.3}
+.dchip b{font-size:19px;font-family:"Young Serif",serif;font-weight:400}.dchip .cnt{color:var(--mute)}
+.dchip[aria-selected=true]{background:var(--rose);color:#3a1f0a}.dchip[aria-selected=true] .cnt{color:#3a1f0a}
+.dchip.over{border-color:var(--ice);transform:scale(1.06)}
+.day{background:var(--card);border-radius:18px;padding:14px;border:2px solid transparent}.day.over{border-color:var(--ice)}
+.day h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between}.day h3 span{color:var(--mute);font-weight:400;font-size:13px}
+.tl{list-style:none;margin:0;padding:0;min-height:44px}
+.task{display:flex;align-items:center;gap:6px;background:var(--bg2);border-radius:12px;margin-bottom:6px;padding:2px 4px}
+.task.dragging{opacity:.35}.task.done .tx{text-decoration:line-through;color:var(--mute)}
+.task input{width:22px;height:22px;accent-color:var(--rose);flex:none;margin:11px}
+.tx{flex:1;overflow-wrap:anywhere}
+.handle,.del{flex:none;width:40px;min-height:40px;border:0;background:transparent;padding:0;color:var(--mute);border-radius:10px}
+.handle{touch-action:none;cursor:grab}.handle svg{width:18px;height:18px}
+.ghost{position:fixed;z-index:20;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:.95}
+.add{display:flex;gap:6px;margin-top:6px}.add input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.add button{padding:6px 14px}
+.prog{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--rose)}
+@media(max-width:760px){.dial,.grid{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:190px}.fig{min-height:210px}}
+@media(prefers-reduced-motion:no-preference){#sunDot{transition:cx .8s,cy .8s}}
+</style>
+</head>
+<body>
+<main class="pager" id="pager">
+<div class="page" id="p-today">
+<section class="band hero"><div class="wrap">
+  <div class="top">
+    <h1 style="display:flex;align-items:center;gap:12px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512' xmlns:c2pa='http://c2pa.org/manifest'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232f7fc1'/%3E%3Cstop offset='.62' stop-color='%237cc3ea'/%3E%3Cstop offset='1' stop-color='%23ffe0c8'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ffe3c4' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23ffd59e' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23ffc27d'/%3E%3C/linearGradient%3E%3CclipPath id='r'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23r%29'%3E%3Crect width='512' height='512' fill='url%28%23sky%29'/%3E%3Cpath d='M70 330 Q256 60 442 330' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='7' stroke-linecap='round' stroke-dasharray='2 22'/%3E%3Ccircle cx='256' cy='200' r='140' fill='url%28%23glow%29'/%3E%3Ccircle cx='256' cy='200' r='62' fill='url%28%23sun%29'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344 L512 512 L0 512Z' fill='%231f5f96'/%3E%3Cpath d='M0 352 L96 286 L156 330 L256 236 L344 318 L404 280 L512 344' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Cpath d='M222 268 L256 236 L290 268 L272 262 L256 276 L240 262Z' fill='%23ffffff'/%3E%3Cpath d='M0 430 Q256 392 512 430 L512 512 L0 512Z' fill='%23ffffff' opacity='.12'/%3E%3C/g%3E%3Cmetadata%3E%3C/metadata%3E%3C/svg%3E" alt="" width="44" height="44" style="border-radius:11px">Daylight</h1>
+    <button type="button" id="placeBtn" class="place" aria-label="Change your place and reminder"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeName"></span></button>
+  </div>
+  <div class="dial">
+    <div class="fig"><svg id="sky" role="img" aria-label="Path of the sun today"></svg></div>
+    <div>
+      <div class="mute" id="dayLbl">Daylight left today</div>
+      <div class="big" id="left">…</div>
+      <div class="mute" id="sub"></div>
+      <div class="times"><div><span class="mute small">Sunrise</span><b id="rise">–</b></div><div><span class="mute small">Sunset</span><b id="set">–</b></div><div><span class="mute small">Day length</span><b id="len">–</b></div></div>
+      <div class="small mute" id="remTxt" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="alert" id="alert" role="status"><span id="alertTxt"></span><button id="alertOk">Got it</button></div>
+  <button id="liftTop" type="button" class="lift" style="display:none;margin-top:16px">Something for you today →</button>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <form class="card" id="form">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">How was your day?</h2><input type="date" id="date" aria-label="Date"></div>
+    <label class="lbl" for="score">How did the day feel? <span class="score" style="display:inline-flex;margin-left:6px"><b id="scoreN" style="font-size:26px">6</b><span id="scoreW">Okay</span></span></label>
+    <input type="range" id="score" min="1" max="10" value="6">
+    <div class="scale"><span>1 heavy</span><span>10 bright</span></div>
+    <span class="lbl">Time outside</span>
+    <div class="chips" id="minChips"></div>
+    <div class="row" style="margin-top:8px"><input type="number" id="min" min="0" max="900" inputmode="numeric" aria-label="Minutes outside" style="width:96px"><span class="mute small">minutes</span></div>
+    <details class="more" id="more"><summary>More details <span class="mute small" id="moreSum"></span></summary>
+    <span class="lbl">What did you do?</span><div class="chips" id="actChips"></div>
+    <div class="add" style="max-width:420px"><input id="actNew" placeholder="Add your own, e.g. Sauna" maxlength="30" aria-label="New activity"><button type="button" id="actAddBtn">Add</button></div>
+    <span class="lbl">Weather</span><div class="chips" id="wxChips"></div>
+    <div class="row" style="margin-top:8px"><input type="number" id="temp" step="1" inputmode="numeric" aria-label="Temperature" style="width:96px" placeholder="e.g. -8"><span class="mute small">°C</span></div>
+    <label class="lbl" for="note">Notes</label>
+    <textarea id="note" placeholder="Saw the sun behind the ridge at 11. Fika by the lake."></textarea>
+    </details>
+    <div class="row" style="margin-top:14px"><button class="pri" type="submit" id="save">Save day</button><span class="mute small" id="saved"></span></div>
+  </form>
+</div></section>
+</div>
+<div class="page" id="p-week"><section class="band"><div class="wrap">
+  <h1 style="margin-bottom:16px">My week</h1>
+  <div class="cheer" id="cheer" style="display:block;margin-top:0">
+    <h2 id="cheerTitle">Three little lifts for today</h2>
+    <p id="cheerLow" hidden>The days are short right now, and this week seems to have felt a bit heavier. That is very human up here in winter. Here is a little something for you.</p>
+    <p class="small mute"><b id="flipDay" style="color:var(--ink)">Today</b> · Tap a card to turn it over. Three new cards every day.</p>
+    <div class="flips" id="flips"></div>
+    <div class="row"><button class="pri" id="talkBtn" aria-expanded="false">Someone to talk to</button></div>
+    <div id="talk" hidden>
+      <div class="help"><div style="grid-column:1/-1"><b>Your people</b>
+        <p class="small mute">Friends or family you'd like to call on a grey day. Saved only on this phone.</p>
+        <ul class="log" id="people"></ul>
+        <form id="pForm" class="row" style="margin-top:8px"><input id="pName" placeholder="Name" aria-label="Name" maxlength="40" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><input id="pTel" type="tel" placeholder="Phone" aria-label="Phone number" maxlength="25" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><button type="submit">Add</button></form>
+      </div></div>
+      <p>Sometimes it helps to talk with someone who listens. These lines are free and you can stay anonymous.</p>
+      <div class="help">
+        <div><b>Sweden</b>
+          <p>Mind Självmordslinjen: <a href="tel:90101">901 01</a> (call or chat at mind.se). For heavy thoughts of any kind.</p>
+          <p>Jourhavande medmänniska: <a href="tel:+4687021680">08-702 16 80</a>, someone to talk to in the evening and night.</p>
+          <p>1177: <a href="tel:1177">1177</a>, advice line, day and night.</p>
+          <p class="small mute">If you or someone near you is in danger right now, call <a href="tel:112">112</a>.</p></div>
+        <div><b>Norway</b>
+          <p>Mental Helse: <a href="tel:116123">116 123</a>, open day and night, chat at sidetmedord.no.</p>
+          <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, open day and night, chat too.</p>
+          <p class="small mute">If you or someone near you is in danger right now, call <a href="tel:113">113</a>.</p></div>
+      </div>
+      <p class="small mute">This is not a diagnosis. Daylight only looks at the scores you give it, and nothing leaves your phone. Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2 style="margin:0">Plan</h2><span class="mute small">Hold ⠿ and drop a task on another day to move it</span></div>
+  <div class="prog" aria-hidden="true"><i id="progBar" style="width:0"></i></div>
+  <p class="mute small" id="progTxt" style="margin-top:-8px"></p>
+  <div class="days" id="days"></div>
+  <p class="small mute">Unfinished tasks from earlier days move to today. Everything stays on this device.</p>
+</div></section>
+</div>
+<div class="page" id="p-progress"><section class="band"><div class="wrap card">
+    <h2>Friluftsliv streak</h2>
+    <div class="streak"><b id="streak">0</b><span id="streakW">days outside in a row</span></div>
+    <p class="mute small" id="best"></p>
+    <p class="small">Friluftsliv is the Nordic idea of "open-air living": getting outside every day, whatever the weather. Each day you log some time outside keeps the streak going.</p>
+    <button class="pri" id="goOut" type="button">I was outside today</button>
+    <p class="small mute" style="margin:16px 0 0">Badges: tap one to see how to earn it.</p>
+    <div class="badges" id="badges"></div>
+    <div id="bdet" class="bdet" role="status" hidden></div>
+</div></section>
+
+<section class="band"><div class="wrap card">
+  <h2>Your winter so far</h2>
+  <div class="legend"><span><i style="background:var(--ice)"></i>Minutes outside</span><span><i style="background:var(--rose);border-radius:50%"></i>How the day felt (1–10)</span></div>
+  <div class="fig" style="min-height:240px"><svg id="chart" role="img" aria-label="Minutes outside and day score, last weeks"></svg></div>
+  <p class="mute small" id="insight"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Journal</h2><button id="sample">Try with sample days</button></div>
+  <div class="calnav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+  <div class="cal" id="cal" role="grid"></div>
+  <div class="legend" style="margin-top:10px;justify-content:center"><span><i style="background:#3f6b98"></i>Heavier day</span><span><i style="background:#ffb98a"></i>Brighter day</span><span><i style="background:#f2f8ff;border-radius:50%;width:6px;height:6px"></i>Went outside</span></div>
+  <p class="small mute" id="calSum" style="text-align:center"></p>
+  <ul class="log" id="log"></ul>
+  <p class="small" style="margin-top:18px">Feeling low, any day? <button id="liftBtn" type="button">Cheer-up cards and someone to talk to</button></p>
+  <details><summary>Back up or move your journal</summary>
+    <p class="small mute">Everything stays in this browser only. Copy the text to keep a backup, or paste a backup here to restore it.</p>
+    <div class="row"><button id="copy">Copy backup</button><button id="restore">Restore from text below</button></div>
+    <textarea id="io" style="margin-top:10px" aria-label="Backup text"></textarea>
+  </details>
+</div></section>
+</div>
+
+<div class="page" id="p-weather">
+<section class="band hero"><div class="wrap">
+  <div class="top"><h1>Weather and light</h1><span class="mute small" id="wCity"></span></div>
+  <div class="grid">
+    <div class="card"><h2>Next 7 days</h2><p class="small mute" id="fcStat" style="margin-top:-6px"></p><div class="wk7" id="light7"></div><div id="fcWarn"></div>
+      <p class="small mute" id="lightNote"></p></div>
+    <div class="card"><h2>Official forecasts and warnings</h2>
+      <p class="small mute">Daylight's forecast comes from Open-Meteo, and only your town's position is sent to fetch it. Your journal never leaves this phone. For official warnings, check:</p>
+      <div class="links">
+        <a href="https://www.yr.no/en" target="_blank" rel="noopener">7-day forecast on Yr (MET Norway)<span>yr.no</span></a>
+        <a href="https://www.yr.no/en/weather-warnings" target="_blank" rel="noopener">Weather warnings, Norway<span>yr.no</span></a>
+        <a href="https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories" target="_blank" rel="noopener">Weather warnings, Sweden<span>smhi.se</span></a>
+        <a href="https://www.krisinformation.se/en/finding-help-and-services/weather-warnings2/" target="_blank" rel="noopener">What to do in severe weather, Sweden<span>krisinformation.se</span></a>
+      </div></div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2>Is it safe to go out?</h2>
+  <p class="small mute">Type in what the forecast says, and Daylight gives a quick extreme-weather check with wind chill.</p>
+  <div class="row"><label class="row small">Temperature <input id="wT" type="number" inputmode="numeric" value="-12" style="width:90px"> °C</label>
+    <label class="row small">Wind <input id="wW" type="number" inputmode="numeric" min="0" value="8" style="width:90px"> m/s</label>
+    <label class="row small">New snow <input id="wS" type="number" inputmode="numeric" min="0" value="0" style="width:90px"> cm / 24 h</label>
+    <label class="row small"><input id="wR" type="checkbox" style="width:22px;height:22px;accent-color:var(--rose)"> Rain or sleet</label></div>
+  <div id="wOut" aria-live="polite"></div>
+  <p class="small mute" style="margin-top:12px">A rule of thumb, not an official warning. When MET Norway or SMHI issue a warning, follow theirs.</p>
+</div></section>
+</div>
+
+</main>
+<nav class="tabs" aria-label="Pages">
+<a href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4 13H2M22 13h-2M5.6 6.6l1.5 1.5M18.4 6.6l-1.5 1.5M2 20h20"/></svg>Today</a>
+<a href="#week" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Week<i id="liftDot" hidden style="position:absolute;top:8px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--rose)"></i></a>
+<a href="#progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c2 4 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 1-8z"/></svg>Progress</a>
+<a href="#weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg>Weather</a>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="sheetIn card" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <h2 id="sheetT">Your place</h2>
+  <p class="small mute" style="margin-top:-4px">Daylight uses this to work out your sunrise and sunset. It stays on this phone.</p>
+  <label class="lbl" for="city">Nearest town</label><select id="city" style="width:100%"></select>
+  <div id="custom" class="row small" style="display:none;margin-top:10px">
+        <input id="lat" type="number" step="0.01" placeholder="Latitude" aria-label="Latitude" style="width:120px"><input id="lon" type="number" step="0.01" placeholder="Longitude" aria-label="Longitude" style="width:120px">
+      </div>
+  <label class="lbl" for="remind">Remind me before dark</label><select id="remind" style="width:100%"><option value="0">Off</option><option value="30">30 min before</option><option value="60">1 hour before</option><option value="90">90 min before</option></select>
+  <p class="small mute">The reminder shows while Daylight is open.</p>
+  <button class="pri" type="button" id="sheetOk" style="width:100%;margin-top:8px">Done</button>
+</div></div>
+<div class="toast" id="toast"><span id="toastTxt"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CITIES=[["Stockholm",59.33,18.07,"Europe/Stockholm"],["Gothenburg",57.71,11.97,"Europe/Stockholm"],["Malmö",55.6,13.0,"Europe/Stockholm"],["Umeå",63.83,20.26,"Europe/Stockholm"],["Luleå",65.58,22.15,"Europe/Stockholm"],["Kiruna",67.86,20.23,"Europe/Stockholm"],["Oslo",59.91,10.75,"Europe/Oslo"],["Bergen",60.39,5.32,"Europe/Oslo"],["Trondheim",63.43,10.39,"Europe/Oslo"],["Bodø",67.28,14.4,"Europe/Oslo"],["Tromsø",69.65,18.96,"Europe/Oslo"],["Svalbard",78.22,15.65,"Arctic/Longyearbyen"],["Helsinki",60.17,24.94,"Europe/Helsinki"],["Copenhagen",55.68,12.57,"Europe/Copenhagen"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Custom location",null,null,null]];
+const ACTS=["Walk","Ski","Skate","Run","Bike","Hike","Fishing","Sledding","Dog walk","Garden","Other"];
+const WX=["Clear","Cloudy","Snow","Rain","Wind","Fog"];
+const WORDS=["","Heavy","Heavy","Low","Low","Okay","Okay","Good","Good","Bright","Bright"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let S={entries:{},city:"Stockholm",lat:"",lon:"",remind:"0",hideCheer:"",alerted:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("daylight.v1")||"{}"))}catch(e){}
+const store=()=>{try{localStorage.setItem("daylight.v1",JSON.stringify(S))}catch(e){}};
+
+/* ---- sun ---- */
+const rad=Math.PI/180;
+function sun(date,lat,lon,alt){
+  const jd=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12)/864e5+2440587.5;
+  const n=Math.round(jd-2451545+0.0008),J=n-lon/360;
+  const M=(357.5291+0.98560028*J)%360,C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+  const L=(M+C+282.9372)%360,Jt=2451545+J+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
+  const sd=Math.sin(L*rad)*Math.sin(23.4397*rad),dec=Math.asin(sd);
+  const cw=(Math.sin(alt*rad)-Math.sin(lat*rad)*sd)/(Math.cos(lat*rad)*Math.cos(dec));
+  const ms=j=>(j-2440587.5)*864e5;
+  const noonAlt=90-Math.abs(lat-dec/rad);
+  if(cw>1)return{none:"night",noon:ms(Jt),noonAlt};if(cw<-1)return{none:"day",noon:ms(Jt),noonAlt};
+  const w=Math.acos(cw)/rad;return{rise:ms(Jt-w/360),set:ms(Jt+w/360),noon:ms(Jt),noonAlt};
+}
+function place(){const c=CITIES.find(c=>c[0]===S.city)||CITIES[0];
+  if(c[1]==null){const la=parseFloat(S.lat),lo=parseFloat(S.lon);return isFinite(la)&&isFinite(lo)?{lat:la,lon:lo,tz:undefined}:{lat:59.33,lon:18.07,tz:undefined}}
+  return{lat:c[1],lon:c[2],tz:c[3]}}
+const hm=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:place().tz});
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?`${h} h ${m%60} min`:`${m} min`};
+let today={};
+function drawSky(){
+  const s=$("sky"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const p=place(),now=Date.now(),d=new Date(),t=sun(d,p.lat,p.lon,-0.833),tw=sun(d,p.lat,p.lon,-6);today=t;
+  const hz=H*0.72,x0=W*0.06,x1=W*0.94,peak=Math.max(18,Math.min(H*0.6,(Math.max(t.noonAlt,2)/50)*H*0.6));
+  let arc="",sx=null,sy=null,up=false;
+  const a=t.rise||tw.rise||t.noon-36e5,b=t.set||tw.set||t.noon+36e5;
+  arc=`<path d="M${x0} ${hz} Q${W/2} ${hz-peak*2} ${x1} ${hz}" fill="none" stroke="#ffb98a" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 6"/>`;
+  const f=Math.min(1,Math.max(0,(now-a)/(b-a)));sx=(1-f)**2*x0+2*(1-f)*f*W/2+f**2*x1;sy=(1-f)**2*hz+2*(1-f)*f*(hz-peak*2)+f**2*hz;
+  up=t.rise&&now>t.rise&&now<t.set;
+  let stars="";for(let i=0;i<28;i++){const sx2=(i*137.5%100)/100*W,sy2=((i*61)%100)/100*hz*0.8;stars+=`<circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="${i%3?1:1.6}" fill="#fff" opacity="${up?0.15:0.7}"/>`}
+  const ridge=`M0 ${hz} L${W*.12} ${hz-H*.1} L${W*.22} ${hz-H*.04} L${W*.36} ${hz-H*.16} L${W*.5} ${hz-H*.05} L${W*.63} ${hz-H*.13} L${W*.78} ${hz-H*.03} L${W*.9} ${hz-H*.09} L${W} ${hz-H*.02} L${W} ${H} L0 ${H}Z`;
+  s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up?"#4a9ad6":"#143a63"}"/><stop offset="1" stop-color="${up?"#ffd2b0":"#2a5f92"}"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe3c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffb98a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" rx="22" fill="url(#g)"/>${stars}${arc}
+  ${up?`<circle cx="${sx}" cy="${sy}" r="34" fill="url(#glow)"/><circle id="sunDot" cx="${sx}" cy="${sy}" r="11" fill="#ffe8cf"/>`:`<circle cx="${W*.82}" cy="${H*.2}" r="12" fill="#f2f8ff" opacity=".9"/><circle cx="${W*.82+6}" cy="${H*.2-4}" r="11" fill="#143a63"/>`}
+  <path d="${ridge}" fill="#1c4a78"/><path d="${ridge}" fill="none" stroke="#f2f8ff" stroke-opacity=".7" stroke-width="2"/>
+  <rect y="${hz+H*.02}" width="${W}" height="${H}" fill="#f2f8ff" opacity=".07"/>`;
+  // readout
+  const tom=sun(addDays(d,1),p.lat,p.lon,-0.833);
+  if(t.none==="night"){$("dayLbl").textContent="Polar night";$("left").textContent="No sunrise today";
+    $("sub").textContent=tw.rise?`Soft blue light from ${hm(tw.rise)} to ${hm(tw.set)}, brightest around ${hm(t.noon)}.`:"Even twilight is short today. Look for the moon and the northern lights.";
+    $("rise").textContent="–";$("set").textContent="–";$("len").textContent="0 min"}
+  else if(t.none==="day"){$("dayLbl").textContent="Midnight sun";$("left").textContent="Light all day";$("sub").textContent="";$("rise").textContent="–";$("set").textContent="–";$("len").textContent="24 h"}
+  else{$("rise").textContent=hm(t.rise);$("set").textContent=hm(t.set);$("len").textContent=dur((t.set-t.rise)/6e4);
+    if(now<t.rise){$("dayLbl").textContent="Sun rises in";$("left").textContent=dur((t.rise-now)/6e4);$("sub").textContent=`Then ${dur((t.set-t.rise)/6e4)} of daylight.`}
+    else if(now<t.set){$("dayLbl").textContent="Daylight left today";$("left").textContent=dur((t.set-now)/6e4);$("sub").textContent=`Sun sets at ${hm(t.set)}.`}
+    else{$("dayLbl").textContent="The sun has set";$("left").textContent=tom.rise?`Up at ${hm(tom.rise)}`:"Rest well";$("sub").textContent=tom.rise?`Tomorrow brings ${dur((tom.set-tom.rise)/6e4)} of daylight.`:""}}
+  checkRemind();
+}
+function checkRemind(){const r=+S.remind,t=today,now=Date.now(),k=key(new Date());
+  if(!r||!t.set||S.alerted===k)return;const left=(t.set-now)/6e4;
+  if(left>0&&left<=r&&!(S.entries[k]?.min>0)){$("alertTxt").textContent=`About ${dur(left)} of daylight left. Time for a short walk?`;$("alert").style.display="flex"}}
+$("alertOk").onclick=()=>{S.alerted=key(new Date());store();$("alert").style.display="none"};
+const skyRO=new ResizeObserver(drawSky);skyRO.observe($("sky"));setInterval(drawSky,30000);
+
+$("city").innerHTML=CITIES.map(c=>`<option>${esc(c[0])}</option>`).join("");$("city").value=S.city;
+$("lat").value=S.lat;$("lon").value=S.lon;$("remind").value=S.remind;
+const showCustom=()=>{$("custom").style.display=S.city==="Custom location"?"flex":"none"};showCustom();
+const placeName=()=>{$("placeName").textContent=S.city==="Custom location"?"My location":S.city;
+  const r=+S.remind;$("remTxt").textContent=r?`Reminder ${r===60?"1 hour":r+" min"} before dark.`:""};
+const openSheet=()=>{$("sheet").hidden=false;$("city").focus()};
+const closeSheet=()=>{$("sheet").hidden=true;S.placeSet=true;store();placeName();$("placeBtn").focus({preventScroll:true})};
+$("placeBtn").onclick=openSheet;$("sheetOk").onclick=closeSheet;
+$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+placeName();if(!S.placeSet)setTimeout(openSheet,300);
+$("city").onchange=e=>{S.city=e.target.value;store();showCustom();drawSky();FC=null;fcErr=false;drawWeather();loadForecast();placeName()};
+$("lat").oninput=$("lon").oninput=()=>{S.lat=$("lat").value;S.lon=$("lon").value;store();drawSky()};
+$("remind").onchange=e=>{S.remind=e.target.value;S.alerted="";store();placeName();checkRemind()};
+
+/* ---- form ---- */
+let act=[],wx=[];
+const chips=(el,list,sel,multi)=>{el.innerHTML=list.map(v=>`<button type="button" class="chip" aria-pressed="${sel.includes(v)}" data-v="${esc(v)}">${esc(v)}</button>`).join("")};
+const MINS=[0,15,30,45,60,90,120];
+S.myActs=Array.isArray(S.myActs)?S.myActs:[];
+function moreSum(){const t=$("temp").value,n=$("note").value.trim(),p=[...act,...wx];if(t!=="")p.push(t+"°C");if(n)p.push("note");$("moreSum").textContent=p.length?"· "+p.join(", "):"· activity, weather, notes"}
+function drawChips(){moreSum();const mine=[...S.myActs,...act.filter(v=>!ACTS.includes(v)&&!S.myActs.includes(v))];
+  $("actChips").innerHTML=ACTS.map(v=>`<button type="button" class="chip" aria-pressed="${act.includes(v)}" data-v="${esc(v)}">${esc(v)}</button>`).join("")+
+   mine.map(v=>`<span class="row" style="gap:0"><button type="button" class="chip" aria-pressed="${act.includes(v)}" data-v="${esc(v)}" style="border-radius:999px 0 0 999px">${esc(v)}</button><button type="button" class="chip" data-rm="${esc(v)}" aria-label="Remove ${esc(v)} from the list" style="border-radius:0 999px 999px 0;border-left:0;padding:6px 10px">✕</button></span>`).join("");chips($("wxChips"),WX,wx);
+  $("minChips").innerHTML=MINS.map(m=>`<button type="button" class="chip" aria-pressed="${+$("min").value===m&&$("min").value!==""}" data-m="${m}">${m?dur(m):"Stayed in"}</button>`).join("")}
+const addAct=()=>{const v=$("actNew").value.trim().replace(/\s+/g," ");if(!v)return;const ex=[...ACTS,...S.myActs].find(x=>x.toLowerCase()===v.toLowerCase());
+  const name=ex||v.charAt(0).toUpperCase()+v.slice(1);if(!ex){S.myActs.push(name);store()}if(!act.includes(name))act=[...act,name];$("actNew").value="";drawChips()};
+$("actAddBtn").onclick=addAct;$("actNew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addAct()}};
+$("actChips").onclick=e=>{const rm=e.target.dataset.rm;if(rm!=null){const i=S.myActs.indexOf(rm);if(i>=0){S.myActs.splice(i,1);store();toast("Removed from your list",()=>{S.myActs.splice(i,0,rm);store();drawChips()})}act=act.filter(x=>x!==rm);drawChips();return}
+  const v=e.target.dataset.v;if(!v)return;act=act.includes(v)?act.filter(x=>x!==v):[...act,v];drawChips()};
+$("wxChips").onclick=e=>{const v=e.target.dataset.v;if(!v)return;wx=wx.includes(v)?wx.filter(x=>x!==v):[...wx,v];drawChips()};
+$("minChips").onclick=e=>{const m=e.target.dataset.m;if(m==null)return;$("min").value=m;drawChips()};
+$("min").oninput=drawChips;$("temp").addEventListener("input",moreSum);$("note").addEventListener("input",moreSum);
+const setScore=()=>{const v=+$("score").value;$("scoreN").textContent=v;$("scoreW").textContent=WORDS[v]};
+$("score").oninput=setScore;
+function load(k){const e=S.entries[k]||{};$("date").value=k;$("min").value=e.min??"";act=e.act||[];wx=e.wx||[];$("temp").value=e.temp??"";$("score").value=e.score||6;$("note").value=e.note||"";
+  $("saved").textContent=S.entries[k]?"Editing a saved day":"";setScore();drawChips();drawFlips()}
+$("date").onchange=e=>{load(e.target.value||key(new Date()));drawFlips()};
+$("form").onsubmit=e=>{e.preventDefault();const k=$("date").value||key(new Date());
+  const t=$("temp").value;S.entries[k]={min:Math.max(0,+$("min").value||0),act,wx,temp:t===""?null:+t,score:+$("score").value,note:$("note").value.trim(),ts:Date.now()};
+  store();$("saved").textContent="Saved. Well done for writing it down.";render()};
+
+/* ---- streak + badges ---- */
+const ICON={sun:'<circle cx="26" cy="26" r="9" fill="#ffe3c4"/><g stroke="#ffe3c4" stroke-width="3" stroke-linecap="round"><path d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M40 12l-4 4M12 40l4-4"/></g>',
+ snow:'<g stroke="#8fe3ff" stroke-width="3" stroke-linecap="round"><path d="M26 8v36M10 17l32 18M42 17L10 35M21 11l5 5 5-5M21 41l5-5 5 5"/></g>',
+ rain:'<path d="M26 8c8 12 13 19 13 25a13 13 0 0 1-26 0c0-6 5-13 13-25z" fill="#8fe3ff"/>',
+ cold:'<rect x="21" y="6" width="10" height="28" rx="5" fill="none" stroke="#f2f8ff" stroke-width="3"/><circle cx="26" cy="38" r="8" fill="#8fe3ff"/><path d="M26 18v18" stroke="#8fe3ff" stroke-width="4"/>',
+ deep:'<rect x="21" y="6" width="10" height="28" rx="5" fill="none" stroke="#f2f8ff" stroke-width="3"/><circle cx="26" cy="38" r="8" fill="#b9c7ff"/><path d="M26 26v10" stroke="#b9c7ff" stroke-width="4"/>',
+ fire:'<path d="M26 6c4 9 13 13 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 2 5 4 6 6 6-2-6-1-11 1-17z" fill="#ffb98a"/>',
+ star:'<path d="M26 6l6 13 14 2-10 10 3 14-13-7-13 7 3-14L6 21l14-2z" fill="#ffb98a"/>',
+ dark:'<circle cx="26" cy="26" r="15" fill="#f2f8ff"/><circle cx="33" cy="21" r="14" fill="#194470"/>',
+ hour:'<circle cx="26" cy="26" r="17" fill="none" stroke="#8fe3ff" stroke-width="3"/><path d="M26 15v11l8 5" stroke="#8fe3ff" stroke-width="3" stroke-linecap="round" fill="none"/>'};
+function streaks(){let cur=0,d=new Date();const out=k=>S.entries[k]?.min>0;
+  if(!out(key(d)))d=addDays(d,-1);while(out(key(d))){cur++;d=addDays(d,-1)}
+  const ks=Object.keys(S.entries).filter(out).sort();let best=0,run=0,prev=null;
+  for(const k of ks){run=prev&&key(addDays(parse(prev),1))===k?run+1:1;best=Math.max(best,run);prev=k}return{cur,best}}
+function render(){
+  const E=Object.entries(S.entries).sort((a,b)=>b[0].localeCompare(a[0])),out=E.filter(([,e])=>e.min>0).map(([,e])=>e);
+  const{cur,best}=streaks();$("streak").textContent=cur;$("streakW").textContent=cur===1?"day outside":"days outside in a row";
+  $("best").textContent=best?`Longest streak: ${best} ${best===1?"day":"days"}. Any weather counts.`:"Go outside today, in any weather, to start your streak.";
+  B=[["sun","First step",out.length>0,"Log any time outside, even 5 minutes."],["snow","Snow walker",out.some(e=>e.wx?.includes("Snow")),"Go out on a day you tick Snow as the weather."],["rain","Rain or shine",out.some(e=>e.wx?.includes("Rain")),"Go out on a day you tick Rain. There is no bad weather, only wrong clothes."],
+   ["cold","Minus ten",out.some(e=>e.temp!=null&&e.temp<=-10),"Go out when it is -10°C or colder (enter the temperature)."],["deep","Deep freeze",out.some(e=>e.temp!=null&&e.temp<=-20),"Go out when it is -20°C or colder."],["hour","Hour out",out.some(e=>e.min>=60),"Spend 60 minutes or more outside in one day."],
+   ["fire","7-day streak",best>=7,"Go outside 7 days in a row."],["star","30-day streak",best>=30,"Go outside 30 days in a row."],["dark","Polar night",today.none==="night"&&S.entries[key(new Date())]?.min>0,"Go outside on a day when the sun does not rise where you are."]];
+  $("badges").innerHTML=B.map(([i,n,on],j)=>`<button type="button" class="badge ${on?"on":""}" data-b="${j}" aria-pressed="${bSel===j}"><svg viewBox="0 0 52 52" aria-hidden="true">${ICON[i]}</svg>${esc(n)}</button>`).join("");
+  showBadge();
+  drawCal();
+  $("sample").textContent=E.some(([,e])=>e.sample)?"Remove sample days":"Try with sample days";
+  // cheer: last 7 days, at least 5 scored below 5
+  let low=0;for(let i=0;i<7;i++){const e=S.entries[key(addDays(new Date(),-i))];if(e&&e.score<5)low++}
+  const fl=(S.fo&&S.fo[key(new Date())]||[]).filter(Boolean).length===3;$("cheerLow").hidden=low<5;$("cheerTitle").textContent=low>=5?"Something for you today":"Three little lifts for today";drawFlips();$("liftTop").style.display=low>=5?"inline-block":"none";$("liftDot").hidden=!(low>=5&&!fl);
+  drawChart();
+}
+let B=[],bSel=-1;
+function showBadge(){const d=$("bdet"),b=B[bSel];if(!b){d.hidden=true;return}d.hidden=false;d.innerHTML=`<b>${esc(b[1])}</b> · ${b[2]?"Earned":"Not yet"}<br>${esc(b[3])}`}
+$("badges").onclick=e=>{const t=e.target.closest(".badge");if(!t)return;const j=+t.dataset.b;bSel=bSel===j?-1:j;render()};
+$("goOut").onclick=()=>{const k=key(new Date());load(k);if(!(+$("min").value>0)){$("min").value=30;drawChips()}go("today",true);setTimeout(()=>$("form").scrollIntoView({behavior:"smooth",block:"start",inline:"nearest"}),350);$("saved").textContent="Adjust the minutes, then tap Save day.";setTimeout(()=>$("min").focus({preventScroll:true}),400)};
+let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel=key(new Date());
+const mix=t=>{const a=[0x3f,0x6b,0x98],b=[0xff,0xb9,0x8a];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`};
+function drawCal(){const y=calM.getFullYear(),m=calM.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,tk=key(new Date());
+  $("calTitle").textContent=calM.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  $("calNext").disabled=y>new Date().getFullYear()||(y===new Date().getFullYear()&&m>=new Date().getMonth());
+  let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="wd">${d.slice(0,W2())}</div>`).join("")+"<div></div>".repeat(off);
+  const mon=[];for(let d=1;d<=n;d++){const k=key(new Date(y,m,d)),e=S.entries[k];if(e)mon.push(e);
+    const st=e?`background:${mix((e.score-1)/9)};color:${e.score>=6?"#3a1f0a":"#f2f8ff"}`:"";
+    h+=`<button type="button" class="cd${k===tk?" tod":""}" data-k="${k}" aria-selected="${k===calSel}" ${k>tk?"disabled":""} style="${st}" aria-label="${esc(parse(k).toLocaleDateString("en-GB",{day:"numeric",month:"long"}))}${e?", score "+e.score:""}">${d}${e&&e.min>0?"<i></i>":""}</button>`}
+  $("cal").innerHTML=h;
+  $("calSum").textContent=mon.length?`${mon.length} ${mon.length===1?"day":"days"} written · ${mon.filter(e=>e.min>0).length} outside · average ${(mon.reduce((a,e)=>a+e.score,0)/mon.length).toFixed(1)}/10`:"No days written this month yet.";
+  const k=calSel,e=S.entries[k],dl=esc(parse(k).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}));
+  $("log").innerHTML=e?`<li><div class="d">${dl}</div><div><div>${e.min?esc(dur(e.min))+" outside":"Stayed in"}${e.act?.length?" · "+esc(e.act.join(", ")):""}${e.wx?.length?" · "+esc(e.wx.join(", ")):""}${e.temp!=null?" · "+esc(e.temp)+"°C":""}</div>${e.note?`<div class="mute small">${esc(e.note)}</div>`:""}<div class="acts"><button data-e="${esc(k)}">Edit</button><button data-x="${esc(k)}">Delete</button></div></div><div class="s">${esc(e.score)}<span class="small mute">/10</span></div></li>`
+   :`<li style="display:block"><span class="mute">${dl}: nothing written.</span> <button data-e="${esc(k)}" style="margin-left:8px">Write this day</button></li>`}
+const W2=()=>innerWidth<420?2:3;
+$("cal").onclick=e=>{const b=e.target.closest(".cd");if(!b||b.disabled)return;calSel=b.dataset.k;drawCal()};
+$("calPrev").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()};
+$("calNext").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()};
+$("log").onclick=e=>{const k=e.target.dataset.e,x=e.target.dataset.x;
+  if(k){load(k);go("today",true);setTimeout(()=>$("form").scrollIntoView({behavior:"smooth",block:"start",inline:"nearest"}),350)}
+  if(x){const old=S.entries[x];delete S.entries[x];store();render();toast("Day deleted",()=>{S.entries[x]=old;store();render()})}};
+let undoFn=null,tt;function toast(m,fn){undoFn=fn;$("toastTxt").textContent=m;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000)}
+$("undo").onclick=()=>{undoFn&&undoFn();$("toast").style.display="none"};
+const TIPS=[["Light", "Step outside within an hour of waking. Morning light tells your body the day has begun."], ["Light", "Find the brightest window at home and drink your coffee there today."], ["Light", "Take your lunch break outdoors, even for ten minutes. Midday is when the light is strongest."], ["Light", "Look up at the sky for one full minute. Winter skies have colours you won't see in summer."], ["Light", "Light a candle at dinner. The Nordic winter was made cosy by people who did exactly that."], ["Light", "Open the curtains as wide as they go, first thing."], ["Light", "Go and catch the sunset today. Even a short one is worth seeing."], ["Light", "Swap one screen break for a window break. Just look out for a while."], ["Light", "Try a daylight lamp at breakfast for 20 minutes while you eat."], ["Light", "Walk on the sunny side of the street today."], ["Light", "Snow reflects light. A snowy walk gives you more daylight than you think."], ["Light", "Notice the blue hour after sunset. It's one of the most beautiful lights of the year."], ["Light", "Every day after the solstice gets a little longer. The light is on its way back."], ["Light", "Hang a few warm string lights somewhere you sit in the evening."], ["Light", "Clear the snow off one window so more light gets in."], ["Light", "Sit facing the window when you work today."], ["Light", "On a clear night, go out and look for the northern lights or the stars."], ["Light", "Wear something bright today. A red hat on a grey day changes the mood."], ["Light", "Watch the moon rise. In winter it climbs high and lights up the snow."], ["Light", "Take a photo of the best light you see today."], ["Light", "Plan tomorrow's walk around the brightest hour."], ["Light", "Bring a lantern on an evening walk and make it a small adventure."], ["Light", "Put a plant on the sunniest windowsill and check on it every morning."], ["Light", "Spend a minute with your eyes closed, face toward the light."], ["Light", "Remember: you don't need sunshine, just daylight. Even a grey sky helps."], ["Move", "A ten-minute walk counts. Put on your boots and go round the block."], ["Move", "Shovel some snow. It's exercise, fresh air and a job done, all at once."], ["Move", "Stretch for five minutes before bed. Your shoulders will thank you."], ["Move", "Put on one song you love and move to it, however you like."], ["Move", "Take the stairs today, every time you can."], ["Move", "Try a new walking route, even one street different."], ["Move", "Go for a short ski, skate or kick-sled ride if you can."], ["Move", "Walk to a shop instead of driving, if it's close enough."], ["Move", "Do ten slow squats while the kettle boils."], ["Move", "Go out in the snow and make the first footprints somewhere."], ["Move", "Build something out of snow. A small snowman counts."], ["Move", "Take a walk without your phone and just listen."], ["Move", "Dance in the kitchen while you cook."], ["Move", "Walk to a viewpoint and look out over the landscape."], ["Move", "Roll your shoulders and neck slowly after sitting a while."], ["Move", "Go sledding. Nobody is too old for sledding."], ["Move", "Spend some time in a sauna and cool off outside if you dare."], ["Move", "Go ice skating on a marked rink or a lake that's been checked as safe."], ["Move", "Count your steps today just for fun, not as a goal."], ["Move", "Take the long way home."], ["Move", "Go for an evening walk with a headlamp. The forest looks magical at night."], ["Move", "Play outside with a child or a dog. They're experts at it."], ["Move", "Stand up and stretch every hour you sit."], ["Move", "Try a gentle yoga video tonight."], ["Move", "Walk while you talk on the phone."], ["People", "Send a message to someone you haven't spoken to in a while. Just say hi."], ["People", "Invite someone for fika this week."], ["People", "Call a family member, not to ask anything, just to chat."], ["People", "Smile at the next person you pass. It's contagious."], ["People", "Ask a neighbour how they're doing, and wait for the real answer."], ["People", "Plan a small dinner with one or two friends."], ["People", "Join a walk, a choir, a class or a club. Winter is the season for it."], ["People", "Send a photo of something beautiful to someone who'd like it."], ["People", "Write a short thank-you note to someone who helped you."], ["People", "Go to the library and say hello to the librarian."], ["People", "Make plans for the weekend now, so there's something to look forward to."], ["People", "Tell someone something you appreciate about them."], ["People", "Share a meal instead of eating alone today."], ["People", "Reply to that message you've been putting off. It will feel lighter afterwards."], ["People", "Go for a walk with someone instead of meeting indoors."], ["People", "Ask an older relative about their winters when they were young."], ["People", "Play a board game or a card game with someone tonight."], ["People", "Say yes to the next small invitation you get."], ["People", "Video-call someone far away and show them the snow."], ["People", "Offer a hand to someone who looks like they could use it."], ["People", "Start a small tradition with friends: Sunday walks, Thursday soup."], ["People", "Tell someone how you're really feeling today."], ["People", "Visit a café and sit among people for a while."], ["People", "Write a letter by hand and post it."], ["People", "Remember: reaching out is a strength, not a burden."], ["Cozy", "Make a warm drink and hold it with both hands for a moment."], ["Cozy", "Cook a soup slowly this evening. Let the kitchen smell good."], ["Cozy", "Put on your warmest socks."], ["Cozy", "Read a few pages of a book under a blanket."], ["Cozy", "Bake something simple, like cinnamon buns or bread."], ["Cozy", "Take a long warm shower or bath and take your time."], ["Cozy", "Make your bed nicely in the morning. It's a small win to come home to."], ["Cozy", "Tidy one small corner. Just one."], ["Cozy", "Listen to a favourite album from start to finish."], ["Cozy", "Put fresh flowers or green branches in a vase."], ["Cozy", "Make a slow breakfast on a day off."], ["Cozy", "Watch a film that always makes you smile."], ["Cozy", "Open a window for five minutes and let fresh cold air in."], ["Cozy", "Wrap up in a blanket and do nothing for ten minutes. That's allowed."], ["Cozy", "Try a new tea."], ["Cozy", "Put on music while you do the dishes."], ["Cozy", "Light the fireplace or a few candles and turn off the big lights."], ["Cozy", "Make a hot chocolate with real chocolate."], ["Cozy", "Change into soft clothes as soon as you get home."], ["Cozy", "Do a puzzle, knit, draw, or anything with your hands."], ["Cozy", "Go to bed half an hour earlier tonight."], ["Cozy", "Make a cosy reading corner with a lamp and a cushion."], ["Cozy", "Cook something from your childhood."], ["Cozy", "Warm your hands on a cup of something and look out at the snow."], ["Cozy", "Fill a thermos and take it on your walk."], ["Mind", "Write down three small good things from today."], ["Mind", "Take five slow breaths, longer out than in."], ["Mind", "Be as kind to yourself today as you would be to a friend."], ["Mind", "Hard days pass. This one will too."], ["Mind", "Notice one thing you can see, hear and smell right now."], ["Mind", "Make a short list of things you're looking forward to."], ["Mind", "It's fine to do less in winter. Bears do it too."], ["Mind", "Put your phone in another room for an hour."], ["Mind", "Write down what's on your mind before bed so it doesn't keep you awake."], ["Mind", "Celebrate a small thing you did today. It counts."], ["Mind", "Learn one new word or fact today just for fun."], ["Mind", "Plan something for spring. It's coming."], ["Mind", "Look at old photos of a happy day."], ["Mind", "Try something you've never done, however small."], ["Mind", "Spend a few minutes doodling, without a goal."], ["Mind", "Remind yourself: feelings are weather, not climate."], ["Mind", "Pick one task and finish it. Then rest."], ["Mind", "Keep a steady bedtime, even on weekends."], ["Mind", "Unfollow one account that makes you feel worse."], ["Mind", "Listen to a podcast or audiobook on your walk."], ["Mind", "Write a few lines to your future self in spring."], ["Mind", "Turn off the news for a day."], ["Mind", "Say out loud one thing you did well this week."], ["Mind", "You're doing better than you think."], ["Mind", "Rest is not wasted time."], ["Kindness", "Feed the birds. A little seed on the windowsill brings visitors."], ["Kindness", "Clear the snow from a neighbour's steps."], ["Kindness", "Leave a kind note for someone to find."], ["Kindness", "Hold the door and wish someone a good day."], ["Kindness", "Bake a little extra and share it."], ["Kindness", "Give a compliment to a stranger."], ["Kindness", "Donate a warm coat or blanket you don't use."], ["Kindness", "Help a friend with a small task."], ["Kindness", "Leave a good review for a local place you like."], ["Kindness", "Pick up a piece of litter on your walk."], ["Kindness", "Check on someone who lives alone."], ["Kindness", "Let someone go ahead of you in the queue."], ["Kindness", "Tell a shop worker they're doing a good job."], ["Kindness", "Water a neighbour's plants or offer to walk their dog."], ["Kindness", "Share a book you loved with someone."], ["Kindness", "Write a message to a teacher or mentor who helped you."], ["Kindness", "Sit with someone who seems lonely."], ["Kindness", "Make a playlist for a friend."], ["Kindness", "Brush the snow off someone else's car while you do yours."], ["Kindness", "Thank the bus driver."], ["Kindness", "Volunteer for an hour somewhere nearby."], ["Kindness", "Bring a warm drink to someone who works outside."], ["Kindness", "Light a candle in the window for someone you miss."], ["Kindness", "Forgive yourself for something small."], ["Kindness", "Be the reason someone smiles today."]];
+function tipsToday(k){const d=parse(k),y=d.getFullYear(),doy=Math.floor((new Date(y,d.getMonth(),d.getDate())-new Date(y,0,1))/864e5);
+  let a=y>>>0;const rnd=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const idx=TIPS.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  return[0,1,2].map(j=>TIPS[idx[(doy*3+j)%TIPS.length]])}
+const SNOW='<svg viewBox="0 0 52 52" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M26 8v36M10 17l32 18M42 17L10 35M21 11l5 5 5-5M21 41l5-5 5 5"/></g></svg>';
+const liftDay=()=>$("date").value||key(new Date());
+function drawFlips(){const k=liftDay(),o=(S.fo=S.fo||{})[k]||[0,0,0];
+  $("flipDay").textContent=k===key(new Date())?"Today":parse(k).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});
+  $("flips").innerHTML=tipsToday(k).map(([c,t],i)=>`<div class="fw"><button type="button" class="flip ${o[i]?"open":""}" data-f="${i}" aria-pressed="${!!o[i]}" aria-label="${o[i]?esc(c+": "+t):"Card "+(i+1)+", tap to open"}"><div class="in"><div class="bk">${SNOW}Tap to open</div><div class="fr"><small>${esc(c)}</small>${esc(t)}</div></div></button><button type="button" class="toPlan" data-tp="${i}" ${o[i]?"":"hidden"}>+ Add to my plan</button></div>`).join("")}
+$("flips").onclick=e=>{const tp=e.target.closest(".toPlan");if(tp){const t=tipsToday(liftDay())[+tp.dataset.tp][1],now=key(new Date()),wk=key(addDays(new Date(),6)),k=liftDay();
+    const day=k>=now&&k<=wk?k:now;S.plan.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),day,text:t,done:false,o:Date.now()});selDay=day;store();drawPlan();
+    toast(day===now?"Added to today in your plan":"Added to "+parse(day).toLocaleDateString("en-GB",{weekday:"long"})+" in your plan",()=>{S.plan.pop();store();drawPlan()});return}
+  const b=e.target.closest(".flip");if(!b)return;const i=+b.dataset.f,k=liftDay();S.fo=S.fo||{};const o=S.fo[k]||[0,0,0];o[i]=o[i]?0:1;S.fo[k]=o;
+  for(const d of Object.keys(S.fo).sort().slice(0,-60))delete S.fo[d];store();
+  b.classList.toggle("open",!!o[i]);b.nextElementSibling.hidden=!o[i];if(k===key(new Date())&&o.every(Boolean))$("liftDot").hidden=true;b.setAttribute("aria-pressed",!!o[i])};
+const lift=()=>go("week",true);
+$("liftBtn").onclick=lift;
+S.people=Array.isArray(S.people)?S.people:[];
+function drawPeople(){$("people").innerHTML=S.people.length?S.people.map((x,i)=>`<li style="grid-template-columns:minmax(0,1fr) auto auto;padding:10px 0"><b>${esc(x.name)}</b><a href="tel:${esc(x.tel.replace(/[^+\d]/g,""))}">${esc(x.tel)}</a><button type="button" data-p="${i}" style="min-height:36px;padding:4px 12px;font-size:14px">Remove</button></li>`).join(""):'<li style="display:block;border:0;padding:4px 0" class="small mute">No one added yet.</li>'}
+$("pForm").onsubmit=e=>{e.preventDefault();const n=$("pName").value.trim(),t=$("pTel").value.trim();if(!n||!/\d{3}/.test(t)){toast("Add a name and a phone number");return}
+  S.people.push({name:n,tel:t});store();$("pName").value=$("pTel").value="";drawPeople()};
+$("people").onclick=e=>{const i=e.target.dataset.p;if(i==null)return;const old=S.people.splice(+i,1)[0];store();drawPeople();toast("Removed",()=>{S.people.splice(+i,0,old);store();drawPeople()})};
+drawPeople();$("liftTop").onclick=lift;
+$("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
+
+/* ---- chart ---- */
+function drawChart(){const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const n=W<520?14:28,days=[...Array(n)].map((_,i)=>addDays(new Date(),i-n+1)),es=days.map(d=>S.entries[key(d)]);
+  const L=W<520?28:40,R=W<520?24:36,T=12,Bm=26,iw=W-L-R,ih=H-T-Bm,bw=iw/n;
+  const maxM=Math.max(60,...es.map(e=>e?.min||0));const top=Math.ceil(maxM/30)*30;
+  const y=m=>T+ih-m/top*ih,ys=v=>T+ih-(v-1)/9*ih;
+  let g="";[0,.5,1].forEach(f=>{const yy=T+ih-f*ih;g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#2d6090"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="#aac8e4">${Math.round(top*f)}</text><text x="${W-R+6}" y="${yy+4}" font-size="12" fill="#ffb98a">${Math.round(1+9*f)}</text>`});
+  es.forEach((e,i)=>{if(e?.min)g+=`<rect x="${L+i*bw+bw*.18}" y="${y(e.min)}" width="${bw*.64}" height="${T+ih-y(e.min)}" rx="3" fill="#8fe3ff" opacity=".85"/>`;
+    if(i%(n>14?7:3)===0||i===n-1)g+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#aac8e4">${days[i].getDate()}/${days[i].getMonth()+1}</text>`});
+  const pts=es.map((e,i)=>e?[L+i*bw+bw/2,ys(e.score)]:null);let path="",open=false;pts.forEach(p=>{if(p){path+=(open?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);open=true}else open=false});
+  g+=`<path d="${path}" fill="none" stroke="#ffb98a" stroke-width="2.5"/>`+pts.map(p=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#ffb98a"/>`:"").join("");
+  s.innerHTML=g;
+  const all=Object.values(S.entries),o=all.filter(e=>e.min>=30),i2=all.filter(e=>e.min<30);
+  const avg=a=>a.reduce((s,e)=>s+e.score,0)/a.length;
+  $("insight").textContent=o.length>=3&&i2.length>=3?`On days with 30+ minutes outside your average score is ${avg(o).toFixed(1)}, on other days ${avg(i2).toFixed(1)}.`:"Log a few more days to see how time outside and your mood move together.";
+}
+const chartRO=new ResizeObserver(drawChart);chartRO.observe($("chart"));
+
+/* ---- sample, backup ---- */
+$("sample").onclick=()=>{const has=Object.values(S.entries).some(e=>e.sample);
+  if(has){for(const k in S.entries)if(S.entries[k].sample)delete S.entries[k]}
+  else{const plan=[[45,7,"Walk","Snow",-6],[0,5,"","Cloudy",-2],[60,8,"Ski","Clear",-12],[30,6,"Walk","Cloudy",-4],[90,9,"Ski","Clear",-15],[20,6,"Dog walk","Wind",-3],[0,4,"","Rain",1],[40,7,"Fishing","Fog",-1],[15,5,"Walk","Snow",-7],[75,8,"Hike","Clear",-9],[30,6,"Skate","Cloudy",-5],[0,5,"","Snow",-8],[50,7,"Walk","Clear",-11],[60,7,"Sledding","Snow",-6],[25,6,"Walk","Cloudy",-3],[0,3,"","Rain",2],[10,4,"Walk","Wind",-1],[0,3,"","Cloudy",0],[20,4,"Dog walk","Fog",-2],[0,4,"","Rain",1],[35,6,"Walk","Clear",-8]];
+   plan.forEach((p,i)=>{const k=key(addDays(new Date(),i-plan.length+1));if(!S.entries[k])S.entries[k]={min:p[0],score:p[1],act:p[2]?[p[2]]:[],wx:[p[3]],temp:p[4],note:"",sample:true,ts:Date.now()}})}
+  store();load($("date").value||key(new Date()));render()};
+$("copy").onclick=async()=>{const t=JSON.stringify(S.entries);$("io").value=t;try{await navigator.clipboard.writeText(t);toast("Backup copied")}catch(e){$("io").select();toast("Select the text and copy it")}};
+$("restore").onclick=()=>{try{const d=JSON.parse($("io").value);if(typeof d!=="object"||!d)throw 0;const old={...S.entries};
+  for(const k in d){const e=d[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&e&&typeof e==="object")S.entries[k]={min:+e.min||0,score:Math.min(10,Math.max(1,+e.score||5)),act:Array.isArray(e.act)?e.act.map(String):[],wx:Array.isArray(e.wx)?e.wx.map(String):[],temp:e.temp==null?null:+e.temp,note:String(e.note||""),ts:+e.ts||Date.now()}}
+  store();render();toast("Journal restored",()=>{S.entries=old;store();render()})}catch(e){toast("That text is not a Daylight backup")}};
+
+/* ---- tabs ---- */
+const PAGES=["today","week","progress","weather"],pager=$("pager");let cur=0;
+function go(v,smooth){const i=PAGES.indexOf(v);if(i<0)return;pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?"smooth":"auto"});mark(i)}
+function mark(i){if(i===cur&&document.querySelector(".tabs a[aria-current]"))return;cur=i;
+  document.querySelectorAll(".tabs a").forEach((a,j)=>{if(j===i)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  try{history.replaceState(null,"","#"+PAGES[i])}catch(_){}
+  if(PAGES[i]==="weather")drawWeather();if(PAGES[i]==="week")drawPlan()}
+document.querySelector(".tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();go(a.hash.slice(1),true)});
+let st;pager.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>mark(Math.round(pager.scrollLeft/pager.clientWidth)),80)});
+addEventListener("hashchange",()=>go(location.hash.slice(1),true));
+const pagerRO=new ResizeObserver(()=>pager.scrollTo({left:cur*pager.clientWidth}));pagerRO.observe(pager);
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select,.handle"))return;
+  if(e.key==="ArrowRight"&&cur<PAGES.length-1)go(PAGES[cur+1],true);if(e.key==="ArrowLeft"&&cur>0)go(PAGES[cur-1],true)});
+function route(){drawWeather();drawPlan();cur=-1;go(PAGES.includes(location.hash.slice(1))?location.hash.slice(1):"today",false)}
+
+/* ---- weather ---- */
+/* ---- live forecast (Open-Meteo, only coordinates are sent) ---- */
+let FC=null,fcErr=false,wTouched=false;
+const wxName=c=>c===0?"Clear":c<=2?"Partly cloudy":c===3?"Cloudy":c<=48?"Fog":c<=57?"Drizzle":c<=67?(c>=66?"Freezing rain":"Rain"):c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Thunder";
+function wxIcon(c){const sunG='<circle cx="22" cy="17" r="8" fill="#ffd9a8"/>',cl=(x,o)=>`<path d="M${x} 30h22a7 7 0 0 0-2-13.6A9 9 0 0 0 ${x+4} 19a6 6 0 0 0-4 11z" fill="#f2f8ff" opacity="${o}"/>`;
+  let g=c===0?'<circle cx="30" cy="20" r="10" fill="#ffd9a8"/><circle cx="30" cy="20" r="16" fill="#ffb98a" opacity=".25"/>':c<=2?sunG+cl(22,.95):c===3?cl(14,.95):c<=48?'<g stroke="#cfe3f5" stroke-width="3" stroke-linecap="round"><path d="M10 14h40M14 21h32M10 28h40"/></g>':cl(14,.95);
+  if(c>=51&&c<=67||c>=80&&c<=82)g+='<g stroke="#8fe3ff" stroke-width="2.5" stroke-linecap="round"><path d="M22 33l-2 5M30 33l-2 5M38 33l-2 5"/></g>';
+  if(c>=71&&c<=77||c===85||c===86)g+='<g fill="#fff"><circle cx="21" cy="35" r="2"/><circle cx="30" cy="37" r="2"/><circle cx="39" cy="35" r="2"/></g>';
+  if(c>=95)g+='<path d="M30 30l-4 7h5l-3 6" fill="none" stroke="#ffd36e" stroke-width="2.5" stroke-linejoin="round"/>';
+  return`<svg viewBox="0 0 60 44" aria-hidden="true">${g}</svg>`}
+async function loadForecast(force){const p=place(),la=p.lat.toFixed(2),lo=p.lon.toFixed(2),ck=la+","+lo;
+  try{const c=JSON.parse(localStorage.getItem("daylight.fc")||"null");if(!force&&c&&c.ck===ck&&Date.now()-c.at<3*36e5){FC=c;drawWeather();return}}catch(e){}
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=auto&forecast_days=7`);
+    if(!r.ok)throw 0;const j=await r.json(),D=j.daily,days={};
+    D.time.forEach((t,i)=>{const f={code:+D.weather_code[i],tmax:+D.temperature_2m_max[i],tmin:+D.temperature_2m_min[i],rain:+D.precipitation_sum[i]||0,snow:+D.snowfall_sum[i]||0,wind:+D.wind_speed_10m_max[i]||0,gust:+D.wind_gusts_10m_max[i]||0,warn:[]};
+      if(f.tmin<=-30)f.warn.push(["r",`Extreme cold, down to ${Math.round(f.tmin)}°C.`]);else if(f.tmin<=-20)f.warn.push(["o",`Very cold, down to ${Math.round(f.tmin)}°C.`]);
+      if(f.gust>=25)f.warn.push(["r",`Storm gusts up to ${Math.round(f.gust)} m/s.`]);else if(f.gust>=18)f.warn.push(["o",`Strong gusts up to ${Math.round(f.gust)} m/s.`]);
+      if(f.snow>=20)f.warn.push(["o",`Heavy snow, about ${Math.round(f.snow)} cm.`]);
+      if(f.code===66||f.code===67)f.warn.push(["o","Freezing rain: black ice likely."]);
+      days[String(t)]=f});
+    FC={ck,at:Date.now(),days};fcErr=false;try{localStorage.setItem("daylight.fc",JSON.stringify(FC))}catch(e){}}
+  catch(e){fcErr=true}
+  drawWeather()}
+function drawWeather(){const p=place();$("wCity").textContent=S.city;let prev=null,prev0=null,rows="";
+  for(let i=0;i<7;i++){const d=addDays(new Date(),i),t=sun(d,p.lat,p.lon,-0.833),len=t.rise?(t.set-t.rise)/6e4:(t.none==="day"?1440:0);
+    const ch=prev==null?"":(len-prev>=0?"+":"−")+Math.abs(Math.round(len-prev))+" min";prev=len;
+    const pk=Math.max(4,Math.min(26,t.noonAlt*0.9)),ic=t.none==="night"
+      ?`<svg viewBox="0 0 60 40" aria-hidden="true"><circle cx="34" cy="16" r="8" fill="#f2f8ff"/><circle cx="38" cy="13" r="7.5" fill="var(--bg2)"/><circle cx="14" cy="10" r="1.2" fill="#fff"/><circle cx="22" cy="22" r="1" fill="#fff"/><circle cx="48" cy="26" r="1.2" fill="#fff"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`
+      :`<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34Q30 ${34-pk*2} 54 34" fill="none" stroke="#ffb98a" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="30" cy="${34-pk}" r="11" fill="#ffb98a" opacity=".25"/><circle cx="30" cy="${34-pk}" r="6" fill="#ffd9a8"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const f=FC&&FC.days[key(d)];rows+=`<div class="wd7${i?"":" now"}${f&&f.warn.length?" warn":""}"><span class="small">${esc(i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today")} <span class="mute">${d.getDate()}</span></span>${f?wxIcon(f.code)+`<span class="tmp">${Math.round(f.tmax)}° <span class="mute">${Math.round(f.tmin)}°</span></span><span class="small mute">${esc(wxName(f.code))}</span>`:ic}<b>${t.none==="night"?"Polar night":esc(dur(len))}</b><span class="small mute">${t.rise?hm(t.rise)+"–"+hm(t.set):"no sunrise"}</span>${ch?`<span class="small" style="color:${len-prev0>=0?"#8fe3ff":"#ffb98a"}">${esc(ch)}</span>`:""}</div>`;prev0=len}
+  $("light7").innerHTML=rows;
+  const ws=FC?Object.entries(FC.days).filter(([k,f])=>f.warn.length&&k>=key(new Date())).slice(0,7):[];
+  $("fcWarn").innerHTML=ws.map(([k,f])=>`<div class="lvl ${f.warn.some(w=>w[0]==="r")?"r":"o"}"><b>${esc(k===key(new Date())?"Today":parse(k).toLocaleDateString("en-GB",{weekday:"long"}))}:</b> ${f.warn.map(w=>esc(w[1])).join(" ")}</div>`).join("");
+  $("fcStat").textContent=FC?`Forecast for ${S.city==="Custom location"?"your location":S.city}, updated ${new Date(FC.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}. Day length below each day.`:fcErr?"Live forecast isn't available here (offline, or opened inside Claude). Showing daylight only.":"Loading forecast…";
+  if(FC&&FC.days[key(new Date())]&&!wTouched){const f=FC.days[key(new Date())];$("wT").value=Math.round(f.tmin);$("wW").value=Math.round(f.gust||f.wind);$("wS").value=Math.round(f.snow);$("wR").checked=f.rain>0.5&&f.tmax>-3&&f.tmin<2}
+  const solst=new Date(new Date().getFullYear(),11,21),dd=Math.round((solst-new Date())/864e5);
+  $("lightNote").textContent=dd>0&&dd<60?`Winter solstice in ${dd} days. After that, the light comes back a little every day.`:dd<=0&&dd>-30?"The solstice has passed: every day is getting a little longer.":"";
+  wCheck()}
+function wCheck(){const T=parseFloat($("wT").value),W=Math.max(0,parseFloat($("wW").value)||0),Sn=Math.max(0,parseFloat($("wS").value)||0),R=$("wR").checked,out=[];
+  if(!isFinite(T)){$("wOut").innerHTML="";return}
+  const v=W*3.6,wc=T<=10&&v>4.8?13.12+0.6215*T-11.37*v**0.16+0.3965*T*v**0.16:T;
+  out.push(["",`Feels like <b>${Math.round(wc)}°C</b> with the wind.`]);
+  if(wc<=-40)out.push(["r","Extreme cold. Bare skin can freeze in under 10 minutes. Stay in, or keep trips very short and fully covered."]);
+  else if(wc<=-28)out.push(["o","Frostbite risk within 10 to 30 minutes. Cover face, ears and hands; wool closest to the skin; take a warm drink."]);
+  else if(wc<=-15)out.push(["y","Very cold. Dress in layers and keep fingers and cheeks covered. Shorter outings are wise."]);
+  if(W>=25)out.push(["r","Storm. Stay away from forests, coastlines and open mountains. Most people should stay in."]);
+  else if(W>=15)out.push(["o","Strong wind. Falling branches and drifting snow likely. Avoid exposed ridges and the open sea."]);
+  if(Sn>=25)out.push(["o","Heavy snow. Roads and trails may close. Avalanche risk on steep slopes: check the avalanche forecast before going off-piste."]);
+  else if(Sn>=10)out.push(["y","Lots of new snow. Lovely for skiing, slower for travel."]);
+  if(R&&T>-3&&T<2)out.push(["o","Rain near freezing means black ice. Use spikes or studded soles, and walk slowly."]);
+  if(out.length===1)out.push(["","No extreme weather from these numbers. Nice day for friluftsliv."]);
+  $("wOut").innerHTML=out.map(([c,t])=>`<div class="lvl ${c}">${t}</div>`).join("")}
+["wT","wW","wS","wR"].forEach(id=>$(id).addEventListener("input",()=>{wTouched=true;wCheck()}));
+
+/* ---- planner ---- */
+S.plan=Array.isArray(S.plan)?S.plan:[];
+function rollOver(){const t=key(new Date());let ch=false;S.plan.forEach(x=>{if(!x.done&&x.day<t){x.day=t;ch=true}});if(ch)store()}
+const HANDLE='<svg viewBox="0 0 18 18" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="6" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="6" cy="14" r="1.6"/><circle cx="12" cy="14" r="1.6"/></g></svg>';
+let selDay=key(new Date());
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function drawPlan(){rollOver();const ds=[...Array(7)].map((_,i)=>key(addDays(new Date(),i)));if(!ds.includes(selDay))selDay=ds[0];
+  const wk=S.plan.filter(x=>ds.includes(x.day)),done=wk.filter(x=>x.done).length;
+  $("progBar").style.width=wk.length?done/wk.length*100+"%":"0";$("progTxt").textContent=wk.length?`${done} of ${wk.length} done this week`:"Add a few things you'd like to do this week: a walk, a sauna, a call to a friend.";
+  const strip=ds.map((k,i)=>{const d=parse(k),ts=S.plan.filter(x=>x.day===k),dn=ts.filter(x=>x.done).length;
+    return`<button type="button" class="dchip" role="tab" data-day="${k}" aria-selected="${k===selDay}" aria-label="${esc(d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))}, ${ts.length} tasks"><span>${i?esc(d.toLocaleDateString("en-GB",{weekday:"short"})):"Today"}</span><b>${d.getDate()}</b><span class="cnt">${ts.length?(dn===ts.length?"✓":dn+"/"+ts.length):"·"}</span></button>`}).join("");
+  const d=parse(selDay),ts=S.plan.filter(x=>x.day===selDay).sort((a,b)=>a.o-b.o);
+  $("days").innerHTML=`<div class="strip" role="tablist" aria-label="Days">${strip}</div>
+   <div class="day" data-day="${selDay}"><h3>${selDay===ds[0]?"Today":esc(d.toLocaleDateString("en-GB",{weekday:"long"}))}<span>${esc(d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span></h3>
+    <ul class="tl">${ts.map(x=>`<li class="task ${x.done?"done":""}" data-id="${esc(x.id)}"><button class="handle" type="button" aria-label="Move task. Up and down reorder, left and right move it to another day">${HANDLE}</button><input type="checkbox" ${x.done?"checked":""} aria-label="Done"><span class="tx">${esc(x.text)}</span><button class="del" type="button" aria-label="Delete task">✕</button></li>`).join("")||'<li class="small mute" style="padding:8px 4px">Nothing planned yet.</li>'}</ul>
+    <form class="add"><input placeholder="Add a task" aria-label="New task" maxlength="120"><button type="submit">Add</button></form></div>`}
+const days=$("days");
+days.addEventListener("submit",e=>{e.preventDefault();const inp=e.target.querySelector("input"),t=inp.value.trim();if(!t)return;
+  S.plan.push({id:newId(),day:selDay,text:t,done:false,o:Date.now()});store();drawPlan();days.querySelector(".add input")?.focus()});
+days.addEventListener("change",e=>{if(e.target.type!=="checkbox")return;const x=S.plan.find(x=>x.id===e.target.closest(".task").dataset.id);if(x){x.done=e.target.checked;store();drawPlan()}});
+days.addEventListener("click",e=>{const c=e.target.closest(".dchip");if(c&&!drag){selDay=c.dataset.day;drawPlan();return}
+  const b=e.target.closest(".del");if(!b)return;const id=b.closest(".task").dataset.id,i=S.plan.findIndex(x=>x.id===id),old=S.plan[i];S.plan.splice(i,1);store();drawPlan();toast("Task deleted",()=>{S.plan.splice(i,0,old);store();drawPlan()})});
+days.addEventListener("keydown",e=>{const h=e.target.closest(".handle");if(!h||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();
+  const id=h.closest(".task").dataset.id,x=S.plan.find(x=>x.id===id);
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){const ds=[...days.querySelectorAll(".dchip")].map(d=>d.dataset.day),i=ds.indexOf(x.day)+(e.key==="ArrowLeft"?-1:1);if(i<0||i>6)return;x.day=selDay=ds[i];x.o=Date.now()}
+  else{const ts=S.plan.filter(y=>y.day===x.day).sort((a,b)=>a.o-b.o),i=ts.indexOf(x),j=i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=ts.length)return;[ts[i],ts[j]]=[ts[j],ts[i]];ts.forEach((y,n)=>y.o=n)}
+  store();drawPlan();days.querySelector(`.task[data-id="${id}"] .handle`)?.focus()});
+let drag=null;
+days.addEventListener("pointerdown",e=>{const h=e.target.closest(".handle");if(!h)return;e.preventDefault();const li=h.closest(".task"),r=li.getBoundingClientRect();
+  const g=li.cloneNode(true);g.classList.add("ghost");Object.assign(g.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px"});document.body.append(g);
+  li.classList.add("dragging");drag={li,g,dx:e.clientX-r.left,dy:e.clientY-r.top,chip:null};try{h.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener("pointermove",e=>{if(!drag)return;e.preventDefault();const{li,g,dx,dy}=drag;g.style.left=e.clientX-dx+"px";g.style.top=e.clientY-dy+"px";
+  {const pg=$("p-week");if(e.clientY<90)pg.scrollBy(0,-12);else if(e.clientY>innerHeight-130)pg.scrollBy(0,12)}
+  const el=document.elementFromPoint(e.clientX,e.clientY),chip=el?.closest(".dchip");
+  days.querySelectorAll(".dchip.over").forEach(c=>c!==chip&&c.classList.remove("over"));drag.chip=chip&&chip.dataset.day!==selDay?chip:null;
+  if(drag.chip){chip.classList.add("over");return}
+  const ul=el?.closest(".day")?.querySelector(".tl");if(!ul)return;
+  const after=[...ul.querySelectorAll(".task:not(.dragging)")].find(t=>{const b=t.getBoundingClientRect();return e.clientY<b.top+b.height/2});
+  if(after)ul.insertBefore(li,after);else ul.append(li)},{passive:false});
+function endDrag(){if(!drag)return;const{g,li,chip}=drag;g.remove();li.classList.remove("dragging");
+  if(chip){const x=S.plan.find(x=>x.id===li.dataset.id);if(x){x.day=chip.dataset.day;x.o=Date.now();
+    toast("Moved to "+(x.day===key(new Date())?"today":parse(x.day).toLocaleDateString("en-GB",{weekday:"long"})))}}
+  else [...days.querySelectorAll(".tl .task")].forEach((t,i)=>{const x=S.plan.find(x=>x.id===t.dataset.id);if(x)x.o=i});
+  setTimeout(()=>{drag=null},0);store();drawPlan()}
+addEventListener("pointerup",endDrag);addEventListener("pointercancel",endDrag);
+
+load(key(new Date()));render();route();loadForecast();
+}
+</script>
+</body>
+</html>
