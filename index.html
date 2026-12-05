@@ -582,7 +582,7 @@ function drawPlan(){rollOver();const ds=[...Array(7)].map((_,i)=>key(addDays(new
   const wk=S.plan.filter(x=>ds.includes(x.day)),done=wk.filter(x=>x.done).length;
   $("progBar").style.width=wk.length?done/wk.length*100+"%":"0";$("progTxt").textContent=wk.length?`${done} of ${wk.length} done this week`:"Add a few things you'd like to do this week: a walk, a sauna, a call to a friend.";
   const strip=ds.map((k,i)=>{const d=parse(k),ts=S.plan.filter(x=>x.day===k),dn=ts.filter(x=>x.done).length;
-    return`<button type="button" class="dchip" role="tab" data-day="${k}" aria-selected="${k===selDay}" aria-label="${esc(d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))}, ${ts.length} tasks"><span>${i?esc(d.toLocaleDateString("en-GB",{weekday:"short"})):"Today"}</span><b>${d.getDate()}</b><span class="cnt">${ts.length?(dn===ts.length?"✓":dn+"/"+ts.length):"·"}</span></button>`}).join("");
+    return`<button type="button" class="dchip" role="tab" data-day="${k}" aria-selected="${k===selDay}" aria-label="${esc(d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))}, ${ts.length} tasks"><span>${i?esc(d.toLocaleDateString("en-GB",{weekday:"short"})):"Today"}</span><b>${d.getDate()}</b><span class="cnt">${ts.length?(dn===ts.length?"✓":dn+"/"+ts.length):"&nbsp;"}</span></button>`}).join("");
   const d=parse(selDay),ts=S.plan.filter(x=>x.day===selDay).sort((a,b)=>a.o-b.o);
   $("days").innerHTML=`<div class="strip" role="tablist" aria-label="Days">${strip}</div>
    <div class="day" data-day="${selDay}"><h3>${selDay===ds[0]?"Today":esc(d.toLocaleDateString("en-GB",{weekday:"long"}))}<span>${esc(d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span></h3>
