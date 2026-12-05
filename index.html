@@ -183,26 +183,34 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <p id="cheerLow" hidden>The days are short right now, and this week seems to have felt a bit heavier. That is very human up here in winter. Here is a little something for you.</p>
     <p class="small mute"><b id="flipDay" style="color:var(--ink)">Today</b> · Tap a card to turn it over. Three new cards every day.</p>
     <div class="flips" id="flips"></div>
-    <div class="row"><button class="pri" id="talkBtn" aria-expanded="false">Someone to talk to</button></div>
+    <div class="row"><button class="pri" id="talkBtn" aria-expanded="false">Talk it through</button></div>
     <div id="talk" hidden>
-      <div class="help"><div style="grid-column:1/-1"><b>Your people</b>
+      <p style="margin:16px 0 8px"><b>How does it feel right now?</b></p>
+      <div class="chips" id="feel" role="group" aria-label="How does it feel right now?"><button type="button" class="chip" data-lv="1" aria-pressed="false">A bit low</button><button type="button" class="chip" data-lv="2" aria-pressed="false">Pretty heavy</button><button type="button" class="chip" data-lv="3" aria-pressed="false">I'm not okay</button></div>
+      <div id="lvOut" hidden>
+      <div class="help" id="crisis" hidden><div style="grid-column:1/-1;background:rgba(255,185,138,.16);border:1px solid rgba(255,185,138,.5)">
+        <p style="margin-top:0"><b>You don't have to go through this alone.</b> Talking to someone right now can really help, and these people are there for exactly this.</p>
+        <p>Sweden: Mind Självmordslinjen <a href="tel:90101">901 01</a>, call or chat at mind.se.</p>
+        <p>Norway: Mental Helse <a href="tel:116123">116 123</a>, open day and night.</p>
+        <p class="small">If you might hurt yourself or you're in danger, call <a href="tel:112">112</a> in Sweden or <a href="tel:113">113</a> in Norway.</p>
+      </div></div>
+      <p id="lowTxt" class="small mute" style="margin:14px 0 0">A short call or message to someone you like can lift the whole evening.</p>
+      <div class="help" id="peopleBox"><div style="grid-column:1/-1"><b>Your people</b>
         <p class="small mute">Friends or family you'd like to call on a grey day. Saved only on this phone.</p>
         <ul class="log" id="people"></ul>
         <form id="pForm" class="row" style="margin-top:8px"><input id="pName" placeholder="Name" aria-label="Name" maxlength="40" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><input id="pTel" type="tel" placeholder="Phone" aria-label="Phone number" maxlength="25" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><button type="submit">Add</button></form>
       </div></div>
-      <p>Sometimes it helps to talk with someone who listens. These lines are free and you can stay anonymous.</p>
+      <div id="listen" hidden>
+      <p style="margin-bottom:0">Some days are heavier. These free lines have a kind volunteer who just listens, about loneliness, a long winter or anything else. You can stay anonymous.</p>
       <div class="help">
         <div><b>Sweden</b>
-          <p>Mind Självmordslinjen: <a href="tel:90101">901 01</a> (call or chat at mind.se). For heavy thoughts of any kind.</p>
-          <p>Jourhavande medmänniska: <a href="tel:+4687021680">08-702 16 80</a>, someone to talk to in the evening and night.</p>
-          <p>1177: <a href="tel:1177">1177</a>, advice line, day and night.</p>
-          <p class="small mute">If you or someone near you is in danger right now, call <a href="tel:112">112</a>.</p></div>
+          <p>Jourhavande medmänniska: <a href="tel:+4687021680">08-702 16 80</a>, evenings and nights.</p></div>
         <div><b>Norway</b>
-          <p>Mental Helse: <a href="tel:116123">116 123</a>, open day and night, chat at sidetmedord.no.</p>
-          <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, open day and night, chat too.</p>
-          <p class="small mute">If you or someone near you is in danger right now, call <a href="tel:113">113</a>.</p></div>
+          <p>Mental Helse: <a href="tel:116123">116 123</a>, day and night, chat at sidetmedord.no.</p>
+          <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, day and night, chat too.</p></div>
+      </div></div>
+      <p class="small mute">Daylight does not save your answer here. Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</p>
       </div>
-      <p class="small mute">This is not a diagnosis. Daylight only looks at the scores you give it, and nothing leaves your phone. Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</p>
     </div>
   </div>
 </div></section>
@@ -485,6 +493,10 @@ $("pForm").onsubmit=e=>{e.preventDefault();const n=$("pName").value.trim(),t=$("
 $("people").onclick=e=>{const i=e.target.dataset.p;if(i==null)return;const old=S.people.splice(+i,1)[0];store();drawPeople();toast("Removed",()=>{S.people.splice(+i,0,old);store();drawPeople()})};
 drawPeople();$("liftTop").onclick=lift;
 $("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
+$("feel").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=+b.dataset.lv;
+  $("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("lvOut").hidden=false;$("crisis").hidden=lv<3;$("listen").hidden=lv<2;$("lowTxt").hidden=lv>1;
+  ($("crisis").hidden?$("lowTxt").hidden?$("peopleBox"):$("lowTxt"):$("crisis")).scrollIntoView({behavior:"smooth",block:"nearest"})};
 
 /* ---- chart ---- */
 function drawChart(){const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
