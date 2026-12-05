@@ -96,10 +96,10 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .tabs{flex:none;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0b2238;border-top:1px solid var(--line)}
 .tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
 .tabs a svg{width:22px;height:22px}
-.tabs a[aria-current=page]{background:var(--card);background:color-mix(in srgb,var(--acc) 20%,#0b2238);color:var(--acc)}
-#p-today,.tabs a[href="#today"]{--acc:#ffb98a}#p-week,.tabs a[href="#week"]{--acc:#5fe0bf}#p-progress,.tabs a[href="#progress"]{--acc:#f2cf6b}#p-weather,.tabs a[href="#weather"]{--acc:#8fe3ff}
-.page .card,.page .cheer,.page .day,.page .wd7{background:color-mix(in srgb,var(--acc) 17%,#12304f);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
-.page .card .card,.page .card .day,.page .card .wd7,.page .cheer .help>div{background:color-mix(in srgb,var(--acc) 10%,#0f2b47)}
+.tabs a[aria-current=page]{background:var(--card);color:var(--rose)}
+.tp{background:color-mix(in srgb,#ffb98a 15%,#12304f)!important;border:1px solid color-mix(in srgb,#ffb98a 32%,transparent)}
+.tb{background:color-mix(in srgb,#8fe3ff 13%,#12304f)!important;border:1px solid color-mix(in srgb,#8fe3ff 28%,transparent)}
+.tp .wd7,.tb .wd7,.tp .help>div,.tb .help>div,.tp .dchip,.tb .dchip{background:rgba(5,20,38,.35)}
 .wform{display:grid;grid-template-columns:auto 96px auto;gap:8px 12px;align-items:center;justify-content:start;font-size:15px;margin-top:8px}.wform input[type=number]{width:96px}
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd7{background:var(--bg2);border-radius:12px;padding:8px 2px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
@@ -114,7 +114,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .dchip b{font-size:19px;font-family:"Young Serif",serif;font-weight:400}.dchip .cnt{color:var(--mute)}
 .dchip[aria-selected=true]{background:var(--rose);color:#3a1f0a}.dchip[aria-selected=true] .cnt{color:#3a1f0a}
 .dchip.over{border-color:var(--ice);transform:scale(1.06)}
-.day{background:var(--card);border-radius:18px;padding:14px;border:2px solid transparent}.day.over{border-color:var(--ice)}
+.day{background:color-mix(in srgb,#8fe3ff 13%,#12304f);border-radius:18px;padding:14px;border:2px solid color-mix(in srgb,#8fe3ff 28%,transparent)}.day.over{border-color:var(--ice)}
 .day h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between}.day h3 span{color:var(--mute);font-weight:400;font-size:13px}
 .tl{list-style:none;margin:0;padding:0;min-height:44px}
 .task{display:flex;align-items:center;gap:6px;background:var(--bg2);border-radius:12px;margin-bottom:6px;padding:2px 4px}
@@ -628,6 +628,7 @@ function endDrag(){if(!drag)return;const{g,li,chip}=drag;g.remove();li.classList
   setTimeout(()=>{drag=null},0);store();drawPlan()}
 addEventListener("pointerup",endDrag);addEventListener("pointercancel",endDrag);
 
+document.querySelectorAll(".page").forEach(pg=>[...pg.querySelectorAll(".card,.cheer")].filter(el=>!el.parentElement.closest(".card,.cheer")).forEach((el,i)=>el.classList.add(i%2?"tb":"tp")));
 load(key(new Date()));render();route();loadForecast();
 }
 </script>
