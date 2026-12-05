@@ -42,6 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .card{background:var(--card);border-radius:20px;padding:20px}
 .lbl{display:block;font-weight:600;margin:16px 0 8px}.lbl:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.feelCol{flex-direction:column;align-items:center;gap:10px;margin:8px 0}.feelCol .chip{width:100%;max-width:260px;min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 18px;font-size:16px}.feelCol .fe{font-size:22px;width:28px;text-align:center}
 .chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ice);color:#14233a;border-color:var(--ice);font-weight:600}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -192,7 +193,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <div class="row"><button class="pri" id="talkBtn" aria-expanded="false">Talk it through</button></div>
     <div id="talk" hidden>
       <p style="margin:16px 0 8px"><b>How does it feel right now?</b></p>
-      <div class="chips" id="feel" role="group" aria-label="How does it feel right now?"><button type="button" class="chip" data-lv="1" aria-pressed="false">A bit low</button><button type="button" class="chip" data-lv="2" aria-pressed="false">Pretty heavy</button><button type="button" class="chip" data-lv="3" aria-pressed="false">I'm not okay</button></div>
+      <div class="chips feelCol" id="feel" role="group" aria-label="How does it feel right now?"><button type="button" class="chip" data-lv="1" aria-pressed="false"><span class="fe" aria-hidden="true">⛅</span>A bit low</button><button type="button" class="chip" data-lv="2" aria-pressed="false"><span class="fe" aria-hidden="true">🌧️</span>Pretty heavy</button><button type="button" class="chip" data-lv="3" aria-pressed="false"><span class="fe" aria-hidden="true">⛈️</span>I'm not okay</button></div>
       <div id="lvOut" hidden>
       <div id="mini" hidden>
         <h3 style="margin:16px 0 4px;font-size:18px">A small moment for you</h3>
