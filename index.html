@@ -93,6 +93,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
 .tabs a svg{width:22px;height:22px}
 .tabs a[aria-current=page]{background:var(--card);color:var(--rose)}
+.wform{display:grid;grid-template-columns:auto 96px auto;gap:8px 12px;align-items:center;justify-content:start;font-size:15px;margin-top:8px}.wform input[type=number]{width:96px}
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd7{background:var(--bg2);border-radius:12px;padding:8px 2px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
 .wd7.now{border-color:var(--rose)}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:14px;white-space:nowrap}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:100%;max-width:52px;height:auto}.wd7 b{font-size:12px;white-space:nowrap;font-weight:600;color:var(--mute)}
@@ -248,10 +249,12 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <section class="band" style="padding-top:0"><div class="wrap card">
   <h2>Is it safe to go out?</h2>
   <p class="small mute">Type in what the forecast says, and Daylight gives a quick extreme-weather check with wind chill.</p>
-  <div class="row"><label class="row small">Temperature <input id="wT" type="number" inputmode="numeric" value="-12" style="width:90px"> °C</label>
-    <label class="row small">Wind <input id="wW" type="number" inputmode="numeric" min="0" value="8" style="width:90px"> m/s</label>
-    <label class="row small">New snow <input id="wS" type="number" inputmode="numeric" min="0" value="0" style="width:90px"> cm / 24 h</label>
-    <label class="row small"><input id="wR" type="checkbox" style="width:22px;height:22px;accent-color:var(--rose)"> Rain or sleet</label></div>
+  <div class="wform">
+    <label for="wT">Temperature</label><input id="wT" type="number" inputmode="numeric" value="-12"><span class="mute">°C</span>
+    <label for="wW">Wind</label><input id="wW" type="number" inputmode="numeric" min="0" value="8"><span class="mute">m/s</span>
+    <label for="wS">New snow</label><input id="wS" type="number" inputmode="numeric" min="0" value="0"><span class="mute">cm / 24 h</span>
+    <label for="wR">Rain or sleet</label><span><input id="wR" type="checkbox" style="width:24px;height:24px;accent-color:var(--rose);margin:10px 0"></span><span></span>
+  </div>
   <div id="wOut" aria-live="polite"></div>
   <p class="small mute" style="margin-top:12px">A rule of thumb, not an official warning. When MET Norway or SMHI issue a warning, follow theirs.</p>
 </div></section>
