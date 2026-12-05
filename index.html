@@ -103,7 +103,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .wform{display:grid;grid-template-columns:auto 96px auto;gap:8px 12px;align-items:center;justify-content:start;font-size:15px;margin-top:8px}.wform input[type=number]{width:96px}
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd7{background:var(--bg2);border-radius:12px;padding:8px 2px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid transparent}
-.wd7.now{border-color:var(--rose)}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:14px;white-space:nowrap}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:100%;max-width:52px;height:auto}.wd7 b{font-size:12px;white-space:nowrap;font-weight:600;color:var(--mute)}
+.wd7.now{border-color:var(--rose)}.wd7[role=button]{cursor:pointer}.wd7.sel{outline:2px solid var(--ice);outline-offset:1px}#wManual{margin-top:12px}.wd7.warn{box-shadow:inset 0 -4px 0 #f39a5d}.wd7 .tmp{font-weight:700;font-size:14px;white-space:nowrap}.wd7 .tmp .mute{font-weight:400}#fcWarn{margin-top:4px}.wd7 svg{width:100%;max-width:52px;height:auto}.wd7 b{font-size:12px;white-space:nowrap;font-weight:600;color:var(--mute)}
 .lt{width:100%;border-collapse:collapse}.lt td,.lt th{padding:10px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.lt th{font-weight:600;color:var(--mute);border-top:0;font-size:13px}.lt td:first-child,.lt th:first-child{text-align:left}
 .lvl{border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--bg2);border-left:6px solid var(--ice)}.lvl.y{border-color:#f2d27a}.lvl.o{border-color:#f39a5d}.lvl.r{border-color:#ff6b7a}
 .links a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.links a span{color:var(--ice)}
@@ -256,15 +256,17 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <p class="small mute" style="margin-bottom:0">Official warnings: <a href="https://www.yr.no/en/weather-warnings" target="_blank" rel="noopener" style="color:var(--ice)">Norway (Yr)</a> · <a href="https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories" target="_blank" rel="noopener" style="color:var(--ice)">Sweden (SMHI)</a></p></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap card">
-  <h2>Is it safe to go out?</h2>
-  <p class="small mute">Type in what the forecast says, and Daylight gives a quick extreme-weather check with wind chill.</p>
+  <h2 id="goTitle">Going out today?</h2>
+  <p class="small mute" id="goSum"></p>
+  <div id="wOut" aria-live="polite"></div>
+  <details id="wManual"><summary class="small">Adjust the numbers yourself</summary>
   <div class="wform">
     <label for="wT">Temperature</label><input id="wT" type="number" inputmode="numeric" value="-12"><span class="mute">°C</span>
     <label for="wW">Wind</label><input id="wW" type="number" inputmode="numeric" min="0" value="8"><span class="mute">m/s</span>
     <label for="wS">New snow</label><input id="wS" type="number" inputmode="numeric" min="0" value="0"><span class="mute">cm / 24 h</span>
     <label for="wR">Rain or sleet</label><span><input id="wR" type="checkbox" style="width:24px;height:24px;accent-color:var(--rose);margin:10px 0"></span><span></span>
   </div>
-  <div id="wOut" aria-live="polite"></div>
+  </details>
   <p class="small mute" style="margin-top:12px">A rule of thumb, not an official warning. When MET Norway or SMHI issue a warning, follow theirs.</p>
 </div></section>
 </div>
@@ -530,7 +532,7 @@ function route(){drawWeather();drawPlan();cur=-1;go(PAGES.includes(location.hash
 
 /* ---- weather ---- */
 /* ---- live forecast (Open-Meteo, only coordinates are sent) ---- */
-let FC=null,fcErr=false,wTouched=false;
+let FC=null,fcErr=false,wTouched=false,wSel=key(new Date());
 const wxName=c=>c===0?"Clear":c<=2?"Partly cloudy":c===3?"Cloudy":c<=48?"Fog":c<=57?"Drizzle":c<=67?(c>=66?"Freezing rain":"Rain"):c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Thunder";
 function wxIcon(c){const sunG='<circle cx="22" cy="17" r="8" fill="#ffd9a8"/>',cl=(x,o)=>`<path d="M${x} 30h22a7 7 0 0 0-2-13.6A9 9 0 0 0 ${x+4} 19a6 6 0 0 0-4 11z" fill="#f2f8ff" opacity="${o}"/>`;
   let g=c===0?'<circle cx="30" cy="20" r="10" fill="#ffd9a8"/><circle cx="30" cy="20" r="16" fill="#ffb98a" opacity=".25"/>':c<=2?sunG+cl(22,.95):c===3?cl(14,.95):c<=48?'<g stroke="#cfe3f5" stroke-width="3" stroke-linecap="round"><path d="M10 14h40M14 21h32M10 28h40"/></g>':cl(14,.95);
@@ -557,19 +559,24 @@ function drawWeather(){const p=place();$("wCity").textContent=S.city;let prev=nu
     const pk=Math.max(4,Math.min(26,t.noonAlt*0.9)),ic=t.none==="night"
       ?`<svg viewBox="0 0 60 40" aria-hidden="true"><circle cx="34" cy="16" r="8" fill="#f2f8ff"/><circle cx="38" cy="13" r="7.5" fill="var(--bg2)"/><circle cx="14" cy="10" r="1.2" fill="#fff"/><circle cx="22" cy="22" r="1" fill="#fff"/><circle cx="48" cy="26" r="1.2" fill="#fff"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`
       :`<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34Q30 ${34-pk*2} 54 34" fill="none" stroke="#ffb98a" stroke-width="1.6" stroke-dasharray="2 3"/><circle cx="30" cy="${34-pk}" r="11" fill="#ffb98a" opacity=".25"/><circle cx="30" cy="${34-pk}" r="6" fill="#ffd9a8"/><path d="M2 34h56" stroke="#8fe3ff" stroke-width="2" stroke-linecap="round"/></svg>`;
-    const f=FC&&FC.days[key(d)];rows+=`<div class="wd7${i?"":" now"}${f&&f.warn.length?" warn":""}" title="${f?esc(wxName(f.code))+". ":""}${t.rise?"Sun "+hm(t.rise)+"–"+hm(t.set):"No sunrise"}"><span>${esc(i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today")}</span>${f?wxIcon(f.code)+`<span class="tmp">${Math.round(f.tmax)}° <span class="mute">${Math.round(f.tmin)}°</span></span>`:ic}<b title="Daylight">${t.none==="night"?"0h":Math.floor(len/60)+"h"+String(Math.round(len%60)).padStart(2,"0")}</b></div>`;prev0=len}
+    const f=FC&&FC.days[key(d)];rows+=`<div class="wd7${i?"":" now"}${f&&f.warn.length?" warn":""}${key(d)===wSel&&FC?" sel":""}" data-k="${key(d)}" ${FC?'role="button" tabindex="0"':""} title="${f?esc(wxName(f.code))+". ":""}${t.rise?"Sun "+hm(t.rise)+"–"+hm(t.set):"No sunrise"}"><span>${esc(i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today")}</span>${f?wxIcon(f.code)+`<span class="tmp">${Math.round(f.tmax)}° <span class="mute">${Math.round(f.tmin)}°</span></span>`:ic}<b title="Daylight">${t.none==="night"?"0h":Math.floor(len/60)+"h"+String(Math.round(len%60)).padStart(2,"0")}</b></div>`;prev0=len}
   $("light7").innerHTML=rows;
   const ws=FC?Object.entries(FC.days).filter(([k,f])=>f.warn.length&&k>=key(new Date())).slice(0,7):[];
   $("fcWarn").innerHTML=ws.map(([k,f])=>`<div class="lvl ${f.warn.some(w=>w[0]==="r")?"r":"o"}"><b>${esc(k===key(new Date())?"Today":parse(k).toLocaleDateString("en-GB",{weekday:"long"}))}:</b> ${f.warn.map(w=>esc(w[1])).join(" ")}</div>`).join("");
   $("fcStat").textContent=FC?`Forecast for ${S.city==="Custom location"?"your location":S.city}, updated ${new Date(FC.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}. Day length below each day.`:fcErr?"Live forecast isn't available here (offline, or opened inside Claude). Showing daylight only.":"Loading forecast…";
-  if(FC&&FC.days[key(new Date())]&&!wTouched){const f=FC.days[key(new Date())];$("wT").value=Math.round(f.tmin);$("wW").value=Math.round(f.gust||f.wind);$("wS").value=Math.round(f.snow);$("wR").checked=f.rain>0.5&&f.tmax>-3&&f.tmin<2}
+  {const tk=key(new Date());if(!FC||!FC.days[wSel])wSel=tk;const f=FC&&FC.days[wSel],dn=wSel===tk?"today":parse(wSel).toLocaleDateString("en-GB",{weekday:"long"});
+   $("goTitle").textContent=`Going out ${dn==="today"?"today":"on "+dn}?`;
+   if(f){if(!wTouched){$("wT").value=Math.round(f.tmin);$("wW").value=Math.round(f.gust||f.wind);$("wS").value=Math.round(f.snow);$("wR").checked=f.rain>0.5&&f.tmax>-3&&f.tmin<2}
+     $("goSum").textContent=`${esc(wxName(f.code))}, coldest ${Math.round(f.tmin)}°C, gusts up to ${Math.round(f.gust||f.wind)} m/s, ${f.snow>=1?Math.round(f.snow)+" cm new snow":"no new snow"}. Tap another day above to check it.`}
+   else{$("goSum").textContent="No live forecast here, so open the numbers below and type in today's forecast.";$("wManual").open=true}}
   const solst=new Date(new Date().getFullYear(),11,21),dd=Math.round((solst-new Date())/864e5);
   $("lightNote").textContent=dd>0&&dd<60?`Winter solstice in ${dd} days. After that, the light comes back a little every day.`:dd<=0&&dd>-30?"The solstice has passed: every day is getting a little longer.":"";
   wCheck()}
 function wCheck(){const T=parseFloat($("wT").value),W=Math.max(0,parseFloat($("wW").value)||0),Sn=Math.max(0,parseFloat($("wS").value)||0),R=$("wR").checked,out=[];
   if(!isFinite(T)){$("wOut").innerHTML="";return}
   const v=W*3.6,wc=T<=10&&v>4.8?13.12+0.6215*T-11.37*v**0.16+0.3965*T*v**0.16:T;
-  out.push(["",`Feels like <b>${Math.round(wc)}°C</b> with the wind.`]);
+  const wear=wc>3?"A light jacket is enough.":wc>-5?"Warm jacket, hat and gloves.":wc>-15?"Wool layer, warm jacket, hat, mittens and a scarf.":wc>-25?"Wool base layers, insulated jacket, mittens, and cover your face.":"Full winter gear: wool, down, face mask and warm boots.";
+  out.push(["",`Feels like <b>${Math.round(wc)}°C</b> with the wind. ${wear}`]);
   if(wc<=-40)out.push(["r","Extreme cold. Bare skin can freeze in under 10 minutes. Stay in, or keep trips very short and fully covered."]);
   else if(wc<=-28)out.push(["o","Frostbite risk within 10 to 30 minutes. Cover face, ears and hands; wool closest to the skin; take a warm drink."]);
   else if(wc<=-15)out.push(["y","Very cold. Dress in layers and keep fingers and cheeks covered. Shorter outings are wise."]);
@@ -581,6 +588,8 @@ function wCheck(){const T=parseFloat($("wT").value),W=Math.max(0,parseFloat($("w
   if(out.length===1)out.push(["","No extreme weather from these numbers. Nice day for friluftsliv."]);
   $("wOut").innerHTML=out.map(([c,t])=>`<div class="lvl ${c}">${t}</div>`).join("")}
 ["wT","wW","wS","wR"].forEach(id=>$(id).addEventListener("input",()=>{wTouched=true;wCheck()}));
+const pickDay=e=>{const c=e.target.closest(".wd7[data-k]");if(!c||!FC||!FC.days[c.dataset.k])return;wSel=c.dataset.k;wTouched=false;drawWeather()};
+$("light7").addEventListener("click",pickDay);$("light7").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickDay(e)}});
 
 /* ---- planner ---- */
 S.plan=Array.isArray(S.plan)?S.plan:[];
