@@ -88,6 +88,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rose);background:tra
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:9}
 .toast button{min-height:32px;background:transparent;color:var(--bg);border-color:var(--bg);padding:2px 12px}
 details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mins{display:flex;align-items:center;justify-content:center;gap:18px;margin:2px 0 4px}
+.mins button{width:48px;height:48px;padding:0;font-size:24px;line-height:1;border-radius:50%}
+.mins output{font-family:"Young Serif",serif;font-size:30px;min-width:150px;text-align:center;white-space:nowrap}.mins output.zero{color:var(--mute);font-size:24px}
+#minR{accent-color:var(--ice)}
 .more{border-top:1px solid var(--line);margin-top:18px}.more summary{font-weight:600}
 .tabs{flex:none;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0b2238;border-top:1px solid var(--line)}
 .tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;min-height:54px;border-radius:14px;font-size:13px;font-weight:600}
@@ -153,8 +157,10 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <input type="range" id="score" min="1" max="10" value="6">
     <div class="scale"><span>1 heavy</span><span>10 bright</span></div>
     <span class="lbl">Time outside</span>
-    <div class="chips" id="minChips"></div>
-    <div class="row" style="margin-top:8px"><input type="number" id="min" min="0" max="900" inputmode="numeric" aria-label="Minutes outside" style="width:96px"><span class="mute small">minutes</span></div>
+    <div class="mins"><button type="button" id="minDn" aria-label="15 minutes less">−</button><output id="minOut" aria-live="polite">Stayed in</output><button type="button" id="minUp" aria-label="15 minutes more">+</button></div>
+    <input type="range" id="minR" min="0" max="240" step="5" value="0" aria-label="Minutes outside">
+    <div class="scale"><span>Stayed in</span><span>2 h</span><span>4 h+</span></div>
+    <input type="hidden" id="min">
     <details class="more" id="more"><summary>More details <span class="mute small" id="moreSum"></span></summary>
     <span class="lbl">What did you do?</span><div class="chips" id="actChips"></div>
     <div class="add" style="max-width:420px"><input id="actNew" placeholder="Add your own, e.g. Sauna" maxlength="30" aria-label="New activity"><button type="button" id="actAddBtn">Add</button></div>
@@ -373,15 +379,16 @@ function moreSum(){const t=$("temp").value,n=$("note").value.trim(),p=[...act,..
 function drawChips(){moreSum();const mine=[...S.myActs,...act.filter(v=>!ACTS.includes(v)&&!S.myActs.includes(v))];
   $("actChips").innerHTML=ACTS.map(v=>`<button type="button" class="chip" aria-pressed="${act.includes(v)}" data-v="${esc(v)}">${esc(v)}</button>`).join("")+
    mine.map(v=>`<span class="row" style="gap:0"><button type="button" class="chip" aria-pressed="${act.includes(v)}" data-v="${esc(v)}" style="border-radius:999px 0 0 999px">${esc(v)}</button><button type="button" class="chip" data-rm="${esc(v)}" aria-label="Remove ${esc(v)} from the list" style="border-radius:0 999px 999px 0;border-left:0;padding:6px 10px">✕</button></span>`).join("");chips($("wxChips"),WX,wx);
-  $("minChips").innerHTML=MINS.map(m=>`<button type="button" class="chip" aria-pressed="${+$("min").value===m&&$("min").value!==""}" data-m="${m}">${m?dur(m):"Stayed in"}</button>`).join("")}
+  const m=Math.max(0,+$("min").value||0);$("minR").value=Math.min(240,m);$("minOut").textContent=m?dur(m):"Stayed in";$("minOut").classList.toggle("zero",!m)}
 const addAct=()=>{const v=$("actNew").value.trim().replace(/\s+/g," ");if(!v)return;const ex=[...ACTS,...S.myActs].find(x=>x.toLowerCase()===v.toLowerCase());
   const name=ex||v.charAt(0).toUpperCase()+v.slice(1);if(!ex){S.myActs.push(name);store()}if(!act.includes(name))act=[...act,name];$("actNew").value="";drawChips()};
 $("actAddBtn").onclick=addAct;$("actNew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addAct()}};
 $("actChips").onclick=e=>{const rm=e.target.dataset.rm;if(rm!=null){const i=S.myActs.indexOf(rm);if(i>=0){S.myActs.splice(i,1);store();toast("Removed from your list",()=>{S.myActs.splice(i,0,rm);store();drawChips()})}act=act.filter(x=>x!==rm);drawChips();return}
   const v=e.target.dataset.v;if(!v)return;act=act.includes(v)?act.filter(x=>x!==v):[...act,v];drawChips()};
 $("wxChips").onclick=e=>{const v=e.target.dataset.v;if(!v)return;wx=wx.includes(v)?wx.filter(x=>x!==v):[...wx,v];drawChips()};
-$("minChips").onclick=e=>{const m=e.target.dataset.m;if(m==null)return;$("min").value=m;drawChips()};
-$("min").oninput=drawChips;$("temp").addEventListener("input",moreSum);$("note").addEventListener("input",moreSum);
+const setMin=m=>{$("min").value=Math.max(0,Math.min(900,m));drawChips()};
+$("minR").oninput=e=>setMin(+e.target.value);
+$("minDn").onclick=()=>setMin((+$("min").value||0)-15);$("minUp").onclick=()=>setMin((+$("min").value||0)+15);$("temp").addEventListener("input",moreSum);$("note").addEventListener("input",moreSum);
 const setScore=()=>{const v=+$("score").value;$("scoreN").textContent=v;$("scoreW").textContent=WORDS[v]};
 $("score").oninput=setScore;
 function load(k){const e=S.entries[k]||{};$("date").value=k;$("min").value=e.min??"";act=e.act||[];wx=e.wx||[];$("temp").value=e.temp??"";$("score").value=e.score||6;$("note").value=e.note||"";
@@ -424,7 +431,7 @@ function render(){
 let B=[],bSel=-1;
 function showBadge(){const d=$("bdet"),b=B[bSel];if(!b){d.hidden=true;return}d.hidden=false;d.innerHTML=`<b>${esc(b[1])}</b> · ${b[2]?"Earned":"Not yet"}<br>${esc(b[3])}`}
 $("badges").onclick=e=>{const t=e.target.closest(".badge");if(!t)return;const j=+t.dataset.b;bSel=bSel===j?-1:j;render()};
-$("goOut").onclick=()=>{const k=key(new Date());load(k);if(!(+$("min").value>0)){$("min").value=30;drawChips()}go("today",true);setTimeout(()=>$("form").scrollIntoView({behavior:"smooth",block:"start",inline:"nearest"}),350);$("saved").textContent="Adjust the minutes, then tap Save day.";setTimeout(()=>$("min").focus({preventScroll:true}),400)};
+$("goOut").onclick=()=>{const k=key(new Date());load(k);if(!(+$("min").value>0)){$("min").value=30;drawChips()}go("today",true);setTimeout(()=>$("form").scrollIntoView({behavior:"smooth",block:"start",inline:"nearest"}),350);$("saved").textContent="Adjust the minutes, then tap Save day.";setTimeout(()=>$("minR").focus({preventScroll:true}),400)};
 let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel=key(new Date());
 const mix=t=>{const a=[0x3f,0x6b,0x98],b=[0xff,0xb9,0x8a];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`};
 function drawCal(){const y=calM.getFullYear(),m=calM.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,tk=key(new Date());
