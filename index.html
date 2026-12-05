@@ -70,7 +70,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rose);background:tra
 .place{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-color:transparent;font-weight:600}
 .sheet{position:fixed;inset:0;z-index:30;background:rgba(5,15,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px}.sheet[hidden]{display:none!important}
 .sheetIn{width:100%;max-width:440px;margin-bottom:env(safe-area-inset-bottom)}
-.lvIn{position:relative;max-height:86vh;overflow:auto;background:var(--bg2);padding-top:40px}.lvIn h3:first-of-type{margin-top:0!important}.lvIn.ctr{text-align:center}.lvX{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.lvIn{position:relative;max-height:86vh;overflow:auto;background:var(--bg2);padding-top:40px}.lvIn h3:first-of-type{margin-top:0!important}.lvIn.ctr{text-align:center}.cH{margin:0;padding-right:40px;font-size:20px;line-height:1.3}.cTabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25);margin-bottom:12px}.cTabs button{flex:1;min-height:38px;border:0;background:transparent;font-size:15px}.cTabs button[aria-pressed="true"]{background:var(--ice);color:#0f2b47;font-weight:700}.cCall{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px;background:rgba(255,255,255,.04)}.cCall b{display:block;font-size:17px}.cCall span{display:block;font-size:14px;opacity:.8;margin-top:2px}.cCall.hot{background:rgba(143,227,255,.14);border-color:var(--ice)}.cSos{text-align:center;font-size:14px;margin:4px 0 0}.cSos a{font-weight:700}.lvX{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .breath{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
 #bCirc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d6fbff,#8fe3ff 45%,#3fa5c8);box-shadow:0 0 40px rgba(143,227,255,.45);transform:scale(.55);transition:transform 4s ease-in-out}
 #bTxt{margin:0;font-size:18px;min-height:27px}
@@ -207,24 +207,21 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
         <ul class="log" id="people"></ul>
         <form id="pForm" class="row" style="margin-top:8px"><input id="pName" placeholder="Name" aria-label="Name" maxlength="40" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><input id="pTel" type="tel" placeholder="Phone" aria-label="Phone number" maxlength="25" style="flex:1 1 140px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px"><button type="submit">Add</button></form>
       </div></div>
-      <div class="help" id="crisis" hidden><div style="grid-column:1/-1;background:rgba(4,16,30,.55);border:1px solid var(--line)">
-        <p style="margin:0"><b>You don't have to go through this alone.</b> Talking to someone right now can really help, and these people are there for exactly this.</p>
-        <div id="crisisNums" hidden>
-        <p>Sweden: Mind Självmordslinjen <a href="tel:90101">901 01</a>, call or chat at mind.se.</p>
-        <p>Norway: Mental Helse <a href="tel:116123">116 123</a>, open day and night.</p>
-        <p class="small">If you might hurt yourself or you're in danger, call <a href="tel:112">112</a> in Sweden or <a href="tel:113">113</a> in Norway.</p>
+      <div id="crisis" hidden>
+        <h3 class="cH">You don't have to go through this alone.</h3>
+        <p class="small mute" style="margin:4px 0 14px">Talking to someone right now can really help. These people are there for exactly this, and you can stay anonymous.</p>
+        <div class="cTabs" role="group" aria-label="Country"><button type="button" data-cc="se" aria-pressed="true">Sweden</button><button type="button" data-cc="no" aria-pressed="false">Norway</button></div>
+        <div class="cList" data-cc="se">
+          <a class="cCall hot" href="tel:90101"><b>Mind Självmordslinjen</b><span>901 01 · call or chat at mind.se</span></a>
+          <a class="cCall" href="tel:+4687021680"><b>Jourhavande medmänniska</b><span>08-702 16 80 · someone who listens, evenings and nights</span></a>
+          <p class="cSos">In danger right now? Call <a href="tel:112">112</a></p>
         </div>
-      </div></div>
-      <div id="listen" hidden>
-      <h3 style="margin:18px 0 0;font-size:18px">Free lines that listen</h3>
-      <p style="margin:4px 0 0">These free lines have a kind volunteer who just listens, about loneliness, a long winter or anything else. You can stay anonymous.</p>
-      <div class="help">
-        <div><b>Sweden</b>
-          <p>Jourhavande medmänniska: <a href="tel:+4687021680">08-702 16 80</a>, evenings and nights.</p></div>
-        <div><b>Norway</b>
-          <p>Mental Helse: <a href="tel:116123">116 123</a>, day and night, chat at sidetmedord.no.</p>
-          <p>Kirkens SOS: <a href="tel:+4722400040">22 40 00 40</a>, day and night, chat too.</p></div>
-      </div></div>
+        <div class="cList" data-cc="no" hidden>
+          <a class="cCall hot" href="tel:116123"><b>Mental Helse</b><span>116 123 · day and night, chat at sidetmedord.no</span></a>
+          <a class="cCall" href="tel:+4722400040"><b>Kirkens SOS</b><span>22 40 00 40 · someone who listens, day and night</span></a>
+          <p class="cSos">In danger right now? Call <a href="tel:113">113</a></p>
+        </div>
+      </div>
       <p class="small mute" id="lvNote">Daylight does not save your answer here.<span id="lvOrg"> Daylight is not part of, or endorsed by, any of these organisations; numbers were checked in December 2026 and can change.</span></p>
       </div></div>
     </div>
@@ -518,8 +515,10 @@ $("bStart").onclick=()=>{if(bTimer){clearTimeout(bTimer);bTimer=null;$("bTxt").t
 $("talkBtn").onclick=()=>{const t=$("talk");t.hidden=!t.hidden;$("talkBtn").setAttribute("aria-expanded",!t.hidden)};
 $("feel").onclick=e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=+b.dataset.lv;
   $("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("lvOut").hidden=false;$("lvOut").scrollTop=0;$("mini").hidden=lv!==1;$("peopleBox").hidden=lv!==2;$("crisis").hidden=lv<3;$("crisisNums").hidden=lv<3;$("listen").hidden=lv<3;$("lvOrg").hidden=lv<3;$("lvNote").hidden=lv===1;document.querySelector("#lvOut .lvIn").classList.toggle("ctr",lv===1);
+  $("lvOut").hidden=false;$("lvOut").scrollTop=0;$("mini").hidden=lv!==1;$("peopleBox").hidden=lv!==2;$("crisis").hidden=lv<3;if(lv===3)setCC(place().tz==="Europe/Oslo"?"no":"se");$("lvOrg").hidden=lv<3;$("lvNote").hidden=lv===1;document.querySelector("#lvOut .lvIn").classList.toggle("ctr",lv===1);
   setTimeout(()=>$("lvClose").focus(),50)};
+function setCC(cc){document.querySelectorAll("#crisis .cTabs [data-cc]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cc===cc));document.querySelectorAll("#crisis .cList").forEach(x=>x.hidden=x.dataset.cc!==cc)}
+document.querySelector("#crisis .cTabs").onclick=e=>{const b=e.target.closest("[data-cc]");if(b)setCC(b.dataset.cc)};
 function closeLv(){$("lvOut").hidden=true;if(bTimer)$("bStart").click();$("feel").querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed","false"))}
 $("lvClose").onclick=closeLv;$("lvOut").onclick=e=>{if(e.target===$("lvOut"))closeLv()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lvOut").hidden)closeLv()});
