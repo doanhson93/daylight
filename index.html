@@ -276,9 +276,10 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <p class="small mute" id="lightNote"></p>
     <p class="small mute" style="margin-bottom:0">Official warnings: <a href="https://www.yr.no/en/weather-warnings" target="_blank" rel="noopener" style="color:var(--ice)">Norway (Yr)</a> · <a href="https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories" target="_blank" rel="noopener" style="color:var(--ice)">Sweden (SMHI)</a></p></div>
 </div></section>
-<section class="band" id="goCard" style="padding-top:0" hidden><div class="wrap card">
+<section class="band" id="goCard" style="padding-top:0"><div class="wrap card">
   <h2 id="goTitle">Going out today?</h2>
   <div id="wOut" aria-live="polite"></div>
+  <p id="lightTip" style="margin:10px 0 0"></p>
   <p class="small mute" style="margin-top:12px">A rule of thumb, not an official warning. When MET Norway or SMHI issue a warning, follow theirs.</p>
 </div></section>
 </div>
@@ -318,7 +319,7 @@ const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 let S={entries:{},city:"Stockholm",lat:"",lon:"",remind:"0",hideCheer:"",alerted:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem("daylight.v1")||"{}"))}catch(e){}
-const store=()=>{try{localStorage.setItem("daylight.v1",JSON.stringify(S))}catch(e){}};
+let wxT=0;const store=()=>{try{localStorage.setItem("daylight.v1",JSON.stringify(S))}catch(e){}clearTimeout(wxT);wxT=setTimeout(()=>{try{drawWeather()}catch(e){}},50)};
 
 /* ---- sun ---- */
 const rad=Math.PI/180;
@@ -596,10 +597,16 @@ function drawWeather(){const p=place();$("wCity").textContent=S.city;let prev=nu
   $("fcStat").textContent=FC?`Forecast for ${S.city==="Custom location"?"your location":S.city}, updated ${new Date(FC.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}. Day length below each day.`:fcErr?"Live forecast isn't available here (offline, or opened inside Claude). Showing daylight only.":"Loading forecast…";
   {const tk=key(new Date());if(!FC||!FC.days[wSel])wSel=tk;const f=FC&&FC.days[wSel],dn=wSel===tk?"today":parse(wSel).toLocaleDateString("en-GB",{weekday:"long"});
    $("goTitle").textContent=`Going out ${dn==="today"?"today":"on "+dn}?`;
-   $("goCard").hidden=!f;wCheck(f)}
+   let g=f;if(!g){const e=S.entries[wSel];if(e&&e.temp!=null){const w=(e.wx||[]).map(x=>String(x).toLowerCase()),wi=w.includes("wind")?12:3;g={tmin:e.temp,tmax:e.temp,wind:wi,gust:wi,snow:0,rain:w.some(x=>x.includes("rain")||x.includes("sleet"))?1:0}}}
+   wCheck(g);if(!f)$("wOut").insertAdjacentHTML("afterbegin",`<p class="small mute" style="margin:0 0 8px">${g?"Based on the weather you noted today.":"Note today's temperature under More details on the Today page to get a clothing tip here."}</p>`);lightTip(parse(wSel))}
   const solst=new Date(new Date().getFullYear(),11,21),dd=Math.round((solst-new Date())/864e5);
   $("lightNote").textContent=dd>0&&dd<60?`Winter solstice in ${dd} days. After that, the light comes back a little every day.`:dd<=0&&dd>-30?"The solstice has passed: every day is getting a little longer.":"";
 }
+function lightTip(d){const p=place(),t=sun(d,p.lat,p.lon,-0.833);let x;
+  if(t.rise){const a=Math.max(t.rise,t.noon-36e5),b=Math.min(t.set,t.noon+36e5);x=`Best light ${hm(a)}–${hm(b)}. Even 20 minutes outside around midday helps.`}
+  else if(t.none==="night")x=`No sunrise, but around ${hm(t.noon)} is the brightest part of the day. Bring a headlamp and reflectors.`;
+  else x="The sun stays up all day. Any time is a good time to get out.";
+  $("lightTip").textContent=x}
 function wCheck(f){if(!f){$("wOut").innerHTML="";return}
   const T=Math.round(f.tmin),W=Math.round(f.gust||f.wind)||0,Sn=Math.round(f.snow)||0,R=f.rain>0.5&&f.tmax>-3&&f.tmin<2,out=[];
   const v=W*3.6,wc=T<=10&&v>4.8?13.12+0.6215*T-11.37*v**0.16+0.3965*T*v**0.16:T;
